@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1309 1202" role="img" aria-label="ART">
+  <rect width="1309" height="1202" fill="#FDD800"/>
+  <g fill="#12161C">
+    <!-- seta de cima -->
+    <polygon points="697,112 910,533 861,533 697,210 533,533 485,533"/>
+    <!-- seta de baixo, com as abas -->
+    <polygon points="697,300 835,573 930,573 951,615 808,615 697,396 586,615 443,615 465,573 559,573"/>
+  </g>
+  <text x="654" y="1040" text-anchor="middle" font-family="Montserrat,'Segoe UI',Arial,sans-serif"
+        font-size="420" font-weight="500" letter-spacing="40" fill="#12161C">ART</text>
+</svg>

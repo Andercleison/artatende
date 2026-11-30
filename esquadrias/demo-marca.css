@@ -1,0 +1,46 @@
+/* Cara da ART na demonstracao: amarelo e preto da logo.
+   Seletores com "html body" para ganhar das regras do ambiente de teste,
+   que tambem usam !important. */
+html body #faixa-teste{
+  background:#FDD800 !important; color:#12161C !important;
+  box-shadow:0 1px 0 rgba(0,0,0,.15) !important;
+}
+/* A faixa nao recebe clique (para nao atrapalhar a tela); o link sim. */
+html body #faixa-teste a{ pointer-events:auto; cursor:pointer; color:#12161C !important; }
+/* Uma linha só: em tela estreita troca pelo texto curto em vez de cortar. */
+html body #faixa-teste{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 8px; }
+html body #faixa-teste .demo-curto{ display:none; }
+html body #faixa-teste a.demo-inicio{
+  display:inline-block; background:#12161C; color:#FDD800 !important; text-decoration:none;
+  border-radius:4px; padding:0 8px; line-height:20px; margin-right:6px; letter-spacing:.04em;
+}
+html body #faixa-teste a.demo-inicio:hover{ background:#2a313c; }
+@media (max-width:1000px){
+  html body #faixa-teste .demo-longo{ display:none; }
+  html body #faixa-teste .demo-curto{ display:inline; }
+  html body #faixa-teste{ letter-spacing:.03em !important; }
+}
+@media (max-width:520px){
+  html body #faixa-teste .demo-curto{ display:none; }
+  html body #faixa-teste{ letter-spacing:0 !important; font-size:11px !important; padding:0 4px; }
+}
+
+html body .topbar{ background:#12161C !important; color:#fff !important; }
+html body .topbar .topbar-logo,
+html body .topbar .logo,
+html body .topbar .brand{ color:#FDD800 !important; }
+
+/* Tela de entrada */
+html body .login-screen{ background:#12161C !important; }
+html body .login-logo img{ display:block; width:120px; height:auto; margin:0 auto 6px; border-radius:10px; }
+.demo-acesso{
+  margin:14px 0 0; padding:10px 12px; border-radius:10px;
+  background:#FFF8C4; border:1px solid #F0D400; color:#12161C;
+  font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; text-align:left;
+}
+.demo-acesso b{ font-weight:700; }
+
+@media print{
+  html body #faixa-teste{ background:none !important; }
+  html body .topbar{ background:none !important; color:#000 !important; }
+}
