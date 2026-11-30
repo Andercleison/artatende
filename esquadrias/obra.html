@@ -3451,11 +3451,11 @@ const MODELOS_CONTRATO_PADRAO=[
 // ele mandou.
 //
 // Sao duas no grupo. A SOLUTION assina os 4 contratos que ele mandou; a
-// DALUMINIO COMERCIO aparecia so no Manual de Uso, no mesmo documento — o
+// empresa2 COMERCIO aparecia so no Manual de Uso, no mesmo documento — o
 // cliente recebia um papel com duas empresas. Pedido do Pedro em 18/09/2026:
 // escolher na ficha qual assina, e o documento inteiro (cabecalho, Manual,
 // assinatura, endereco) passa a falar so dela.
-// A DALUMINIO entra sem CNPJ e sem endereco: nao estavam em nenhum contrato.
+// A empresa2 entra sem CNPJ e sem endereco: nao estavam em nenhum contrato.
 // Em branco, saem como linha no papel e a janela avisa antes de imprimir.
 const EMPRESAS_PADRAO=[
   {id:'solution',
@@ -3467,7 +3467,7 @@ const EMPRESAS_PADRAO=[
    orcamentista:'Arq. Paula Exemplo',
    consultor:'Carla Exemplo',
    cidadeForo:'Porto Velho/RO'},
-  {id:'daluminio',
+  {id:'empresa2',
    nome:'MODELO SOLUÇÕES EM ESQUADRIAS LTDA',
    cnpj:'',
    endereco:'',
@@ -4644,7 +4644,7 @@ async function salvarContratada(){
     const el=document.getElementById('emp-'+c.id);
     novo[c.id]=el?el.value.trim():'';
   });
-  // So o nome e obrigatorio: da DALUMINIO nao temos CNPJ nem endereco ainda,
+  // So o nome e obrigatorio: da empresa2 nao temos CNPJ nem endereco ainda,
   // e o contrato avisa e mostra a linha em branco no lugar.
   if(!novo.nome){ aviso('Falta o nome','Escreva a razão social da empresa.'); return; }
   const sel=document.getElementById('emp-qual');
