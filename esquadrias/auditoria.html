@@ -53,7 +53,7 @@ table.tab td{padding:8px 10px;border-bottom:1px solid var(--gray-2);vertical-ali
 .bolinha{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 .sub{font-size:11px;color:var(--gray-4)}
 .bloqueio{position:fixed;inset:0;background:white;display:flex;align-items:center;justify-content:center;padding:24px;z-index:200;text-align:center}
-/* MANUAL DE EMERGENCIA */
+
 .man{font-size:13px;line-height:1.55}
 .man-intro{color:var(--gray-5);margin-bottom:12px}
 .man-box{border:1px solid var(--gray-2);border-radius:8px;padding:12px 14px;margin-bottom:10px}
@@ -64,7 +64,7 @@ table.tab td{padding:8px 10px;border-bottom:1px solid var(--gray-2);vertical-ali
 .man ul,.man ol{margin:6px 0 6px 20px}
 .man li{margin:3px 0}
 .man code{display:block;background:var(--gray-6);color:#e8eaed;border-radius:6px;padding:9px 11px;margin:6px 0;font-size:12px;white-space:normal;word-break:break-word}
-/* Imprimir = so o manual */
+
 @media print{
   body *{visibility:hidden}
   #manual,#manual *{visibility:visible}
@@ -75,18 +75,15 @@ table.tab td{padding:8px 10px;border-bottom:1px solid var(--gray-2);vertical-ali
 @media (max-width:640px){ .topbar-logo span{display:none} .aba{flex:1 1 45%} }
 </style>
 <script>
-// Marca que esta tela esta aberta DENTRO do portal, para esconder a faixa duplicada.
-try{ if(window.self!==window.top) document.documentElement.classList.add('dentro-do-portal'); }
-catch(e){ document.documentElement.classList.add('dentro-do-portal'); }
+try {
+  if (window.self !== window.top) document.documentElement.classList.add("dentro-do-portal");
+} catch (e) {
+  document.documentElement.classList.add("dentro-do-portal");
+}
 </script>
 </head>
 <body>
-<!-- ================================================================
-     AVISO DE AMBIENTE DE TESTE
-     Este bloco existe SOMENTE nos arquivos de teste. Ao levar um
-     arquivo daqui para producao, ELE PRECISA SAIR — junto com a troca
-     do identificador do sistema.
-     ================================================================ -->
+
 <div id="faixa-teste"><a class="demo-inicio" href="../" target="_top">&larr; Início &middot; ART</a> <span class="demo-longo">DEMONSTRAÇÃO &middot; todos os dados são fictícios</span><span class="demo-curto">Dados fictícios</span> &middot; <a href="#" onclick="demoRecomecar();return false" style="color:inherit;text-decoration:underline">recomeçar<span class="demo-longo"> do zero</span></a> &middot; <a href="https://api.whatsapp.com/send?phone=5569992357643&amp;text=Ol%C3%A1!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20sistema%20de%20esquadrias%20e%20quero%20saber%20mais." target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:700"><span class="demo-longo">quero este sistema: </span>WhatsApp<span class="demo-longo"> (69) 99235-7643</span></a></div>
 <style>
   #faixa-teste{position:fixed;top:0;left:0;right:0;height:30px;z-index:100000;
@@ -110,8 +107,7 @@ catch(e){ document.documentElement.classList.add('dentro-do-portal'); }
   </div>
 </div>
 
-<!-- CODIGO DO AUTENTICADOR (14/10/2026): pedido a cada abertura. O Worker
-     confere e devolve um bilhete de 1 hora; sem ele as leituras sao recusadas. -->
+
 <div class="bloqueio" id="codigo-tela" style="display:none">
   <div style="max-width:360px;width:100%">
     <div style="font-size:42px;margin-bottom:10px">🔐</div>
@@ -151,7 +147,7 @@ catch(e){ document.documentElement.classList.add('dentro-do-portal'); }
       <button class="aba" data-aba="emergencia" onclick="irPara('emergencia')">Emergência</button>
     </div>
 
-    <!-- RESUMO -->
+    
     <section id="v-resumo">
       <div class="cards" id="resumo-cards"><div class="vazio">Carregando...</div></div>
       <div id="resumo-cadastros"></div>
@@ -166,7 +162,7 @@ catch(e){ document.documentElement.classList.add('dentro-do-portal'); }
       </div>
     </section>
 
-    <!-- AGORA NO SISTEMA (veio do portal, 14/10/2026) -->
+    
     <section id="v-agora" style="display:none">
       <div class="caixa">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
@@ -178,7 +174,7 @@ catch(e){ document.documentElement.classList.add('dentro-do-portal'); }
       </div>
     </section>
 
-    <!-- TEMPO DE USO (veio do portal, 14/10/2026) -->
+    
     <section id="v-tempo" style="display:none">
       <div class="caixa">
         <h2>Tempo de uso</h2>
@@ -196,7 +192,7 @@ catch(e){ document.documentElement.classList.add('dentro-do-portal'); }
       </div>
     </section>
 
-    <!-- AS TRES VISTAS DO CADERNO: entradas, senhas erradas, quem abriu o que -->
+    
     <section id="v-caderno" style="display:none">
       <div class="caixa">
         <h2 id="cad-titulo"></h2>
@@ -214,7 +210,7 @@ catch(e){ document.documentElement.classList.add('dentro-do-portal'); }
       </div>
     </section>
 
-    <!-- TENTATIVAS DE INVASAO (pedido do Pedro, 03/11/2026) -->
+    
     <section id="v-tentativas" style="display:none">
       <div class="caixa" style="margin-bottom:1rem">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -241,7 +237,7 @@ catch(e){ document.documentElement.classList.add('dentro-do-portal'); }
       </div>
     </section>
 
-    <!-- BACKUPS -->
+    
     <section id="v-backups" style="display:none">
       <div class="caixa">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
@@ -257,7 +253,7 @@ catch(e){ document.documentElement.classList.add('dentro-do-portal'); }
       </div>
     </section>
 
-    <!-- VISTORIA (a mesma da rotina semanal, feita na hora pelo navegador) -->
+    
     <section id="v-vistoria" style="display:none">
       <div class="caixa">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
@@ -274,7 +270,7 @@ catch(e){ document.documentElement.classList.add('dentro-do-portal'); }
       </div>
     </section>
 
-    <!-- EMERGENCIA (14/10/2026): o manual e a varredura dos anexos vieram do portal -->
+    
     <section id="v-emergencia" style="display:none">
       <div class="caixa" style="margin-bottom:12px">
         <h2>Varrer os anexos</h2>
@@ -420,1009 +416,1349 @@ ORDER BY created_at DESC LIMIT 20;</code>
 </div>
 
 <script>
-// ================= CONFIG =================
-const WORKER='https://servidor.demo.invalid';
-// Esta tela nao tem registro proprio: o nome so diz ao Worker em que AMBIENTE
-// ela esta (o caderno separa teste de producao pelo final '_teste').
-// ATENCAO: ao levar para producao muda para 'compras'.
-const SUPA_SISTEMA='compras_teste';
-const PORTAL_URL='./';
-const AMBIENTE=/_teste$/.test(SUPA_SISTEMA) ? 'teste' : 'producao';
-const TOKEN_KEY='dalum-token';
-
-// ---- ONDE O CRACHA FICA GUARDADO ----
-// O cracha do ADMIN fica so na ABA; o dos demais, no navegador. Igual aos modulos.
-function loginGuardaLer(chave){
-  try{ const v=sessionStorage.getItem(chave); if(v!==null) return v; }catch(e){}
-  try{ return localStorage.getItem(chave); }catch(e){ return null; }
+const WORKER = "https://servidor.demo.invalid";
+const SUPA_SISTEMA = "compras_teste";
+const PORTAL_URL = "./";
+const AMBIENTE = /_teste$/.test(SUPA_SISTEMA) ? "teste" : "producao";
+const TOKEN_KEY = "art-token";
+function loginGuardaLer(chave) {
+  try {
+    const v = sessionStorage.getItem(chave);
+    if (v !== null) return v;
+  } catch (e) {
+  }
+  try {
+    return localStorage.getItem(chave);
+  } catch (e) {
+    return null;
+  }
 }
-function loginGuardaApagar(chave){
-  let meu=null;
-  try{ meu=sessionStorage.getItem(chave); }catch(e){}
-  try{ sessionStorage.removeItem(chave); }catch(e){}
-  try{
-    if(meu===null || localStorage.getItem(chave)===meu) localStorage.removeItem(chave);
-  }catch(e){}
+function loginGuardaApagar(chave) {
+  let meu = null;
+  try {
+    meu = sessionStorage.getItem(chave);
+  } catch (e) {
+  }
+  try {
+    sessionStorage.removeItem(chave);
+  } catch (e) {
+  }
+  try {
+    if (meu === null || localStorage.getItem(chave) === meu) localStorage.removeItem(chave);
+  } catch (e) {
+  }
 }
-
-// LGPD: ao sair, apaga a copia dos dados guardada no navegador — de TODOS os
-// modulos, porque todos dividem o mesmo armazenamento.
-const DADOS_LOCAIS=['dalum-data','fin-data','dalum-fabrica','dalum-obra','dalum-crm','dalum-crm-para-obra',
-  'portal-admin-passes','dalum-admin-passes','fin-admin-passes'];
-function apagarDadosLocais(){
-  DADOS_LOCAIS.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+const DADOS_LOCAIS = [
+  "art-data",
+  "fin-data",
+  "art-fabrica",
+  "art-obra",
+  "art-crm",
+  "art-crm-para-obra",
+  "portal-admin-passes",
+  "art-admin-passes",
+  "fin-admin-passes"
+];
+function apagarDadosLocais() {
+  DADOS_LOCAIS.forEach(function(k) {
+    try {
+      localStorage.removeItem(k);
+    } catch (e) {
+    }
+  });
 }
-
-function b64urlParaTexto(s){
-  const b64=s.replace(/-/g,'+').replace(/_/g,'/');
-  const bin=atob(b64+'==='.slice((b64.length+3)%4));
-  const bytes=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+function b64urlParaTexto(s) {
+  const b64 = s.replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(b64 + "===".slice((b64.length + 3) % 4));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return new TextDecoder().decode(bytes);
 }
-function lerToken(){
-  try{
-    const t=loginGuardaLer(TOKEN_KEY);
-    if(!t) return null;
-    const partes=t.split('.');
-    if(partes.length!==2) return null;
-    const d=JSON.parse(b64urlParaTexto(partes[0]));
-    if(!d||!d.exp||Date.now()>=d.exp) return null;
-    return {token:t,dados:d};
-  }catch(e){ return null; }
+function lerToken() {
+  try {
+    const t = loginGuardaLer(TOKEN_KEY);
+    if (!t) return null;
+    const partes = t.split(".");
+    if (partes.length !== 2) return null;
+    const d = JSON.parse(b64urlParaTexto(partes[0]));
+    if (!d || !d.exp || Date.now() >= d.exp) return null;
+    return { token: t, dados: d };
+  } catch (e) {
+    return null;
+  }
 }
-function cabecalhos(sistema, extra){
-  const h=Object.assign({'X-Sistema':sistema||SUPA_SISTEMA,'Content-Type':'application/json'},extra||{});
-  const t=lerToken();
-  if(t) h['Authorization']='Bearer '+t.token;
+function cabecalhos(sistema, extra) {
+  const h = Object.assign({ "X-Sistema": sistema || SUPA_SISTEMA, "Content-Type": "application/json" }, extra || {});
+  const t = lerToken();
+  if (t) h["Authorization"] = "Bearer " + t.token;
   return h;
 }
-
-// Todas as leituras desta tela passam por aqui. O Worker confere de novo se
-// e o admin: esconder a tela nao e fechadura.
-async function pedir(acao, corpo, sistema){
-  // O bilhete do codigo vai em todo pedido; o Worker so confere nos da Auditoria.
-  const r=await fetch(WORKER,{method:'POST',cache:'no-store',
-    headers:cabecalhos(sistema,{'X-Action':acao}),body:JSON.stringify(Object.assign({},corpo||{},{bilhete:_bilhete}))});
-  let j=null; try{ j=await r.json(); }catch(e){}
-  if(r.status===401){ sessaoExpirada(); throw new Error('O acesso venceu'); }
-  if(r.status===403 && j && j.precisaCodigo){ pedirCodigo('A hora do código acabou. Digite um código novo.'); throw new Error('falta o código do autenticador'); }
-  // O Worker publicado ainda nao conhece esta acao (ela entra junto com esta tela).
-  if(r.status===405) throw new Error('esta parte ainda não está no Worker publicado no Cloudflare');
-  if(!r.ok) throw new Error((j&&(j.erro||j.mensagem))||('erro '+r.status));
-  return j||{};
+async function pedir(acao, corpo, sistema) {
+  const r = await fetch(WORKER, {
+    method: "POST",
+    cache: "no-store",
+    headers: cabecalhos(sistema, { "X-Action": acao }),
+    body: JSON.stringify(Object.assign({}, corpo || {}, { bilhete: _bilhete }))
+  });
+  let j = null;
+  try {
+    j = await r.json();
+  } catch (e) {
+  }
+  if (r.status === 401) {
+    sessaoExpirada();
+    throw new Error("O acesso venceu");
+  }
+  if (r.status === 403 && j && j.precisaCodigo) {
+    pedirCodigo("A hora do código acabou. Digite um código novo.");
+    throw new Error("falta o código do autenticador");
+  }
+  if (r.status === 405) throw new Error("esta parte ainda não está no Worker publicado no Cloudflare");
+  if (!r.ok) throw new Error(j && (j.erro || j.mensagem) || "erro " + r.status);
+  return j || {};
 }
-
-function sessaoExpirada(){
-  if(window.__expirou) return; window.__expirou=true;
-  loginGuardaApagar(TOKEN_KEY); loginGuardaApagar('dalum-sso'); apagarDadosLocais();
-  avisoSistema('O acesso vale 8 horas e o seu venceu. Vamos voltar para a tela de entrada.').then(function(){
-    if(window.self!==window.top){ try{ window.parent.postMessage('logout','*'); }catch(e){} return; }
+function sessaoExpirada() {
+  if (window.__expirou) return;
+  window.__expirou = true;
+  loginGuardaApagar(TOKEN_KEY);
+  loginGuardaApagar("art-sso");
+  apagarDadosLocais();
+  avisoSistema("O acesso vale 8 horas e o seu venceu. Vamos voltar para a tela de entrada.").then(function() {
+    if (window.self !== window.top) {
+      try {
+        window.parent.postMessage("logout", "*");
+      } catch (e) {
+      }
+      return;
+    }
     location.replace(PORTAL_URL);
   });
 }
-function voltarAoPortal(){
-  if(window.self!==window.top){ window.parent.postMessage('voltarPortal','*'); return; }
-  location.href=PORTAL_URL;
+function voltarAoPortal() {
+  if (window.self !== window.top) {
+    window.parent.postMessage("voltarPortal", "*");
+    return;
+  }
+  location.href = PORTAL_URL;
 }
-async function sairDaAuditoria(){
-  if(!await confirmarSistema('Deseja sair do sistema?')) return;
-  loginGuardaApagar(TOKEN_KEY); loginGuardaApagar('dalum-sso'); apagarDadosLocais();
-  if(window.self!==window.top){ window.parent.postMessage('logout','*'); return; }
+async function sairDaAuditoria() {
+  if (!await confirmarSistema("Deseja sair do sistema?")) return;
+  loginGuardaApagar(TOKEN_KEY);
+  loginGuardaApagar("art-sso");
+  apagarDadosLocais();
+  if (window.self !== window.top) {
+    window.parent.postMessage("logout", "*");
+    return;
+  }
   location.replace(PORTAL_URL);
 }
-
-// ---- AVISO DE VERSAO NOVA (igual aos modulos) ----
-let _versaoQuandoAbriu=null, _avisouVersao=false;
-async function conferirVersao(){
-  if(_avisouVersao) return;
-  const base=(AMBIENTE==='teste')?'./versao.json':'./versao.json';
-  let v=null;
-  try{ const r=await fetch(base+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok) return; v=(await r.json()).versao; }catch(e){ return; }
-  if(!v) return;
-  if(_versaoQuandoAbriu===null){ _versaoQuandoAbriu=v; return; }
-  if(v===_versaoQuandoAbriu) return;
-  _avisouVersao=true;
-  if(await confirmarSistema('Saiu uma versão nova do sistema. Atualizar agora?')){
-    if(window.self!==window.top){ window.parent.postMessage('atualizar-versao','*'); return; }
-    location.replace(location.pathname+'?v='+encodeURIComponent(v));
+let _versaoQuandoAbriu = null, _avisouVersao = false;
+async function conferirVersao() {
+  if (_avisouVersao) return;
+  const base = AMBIENTE === "teste" ? "./versao.json" : "./versao.json";
+  let v = null;
+  try {
+    const r = await fetch(base + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) return;
+    v = (await r.json()).versao;
+  } catch (e) {
+    return;
+  }
+  if (!v) return;
+  if (_versaoQuandoAbriu === null) {
+    _versaoQuandoAbriu = v;
+    return;
+  }
+  if (v === _versaoQuandoAbriu) return;
+  _avisouVersao = true;
+  if (await confirmarSistema("Saiu uma versão nova do sistema. Atualizar agora?")) {
+    if (window.self !== window.top) {
+      window.parent.postMessage("atualizar-versao", "*");
+      return;
+    }
+    location.replace(location.pathname + "?v=" + encodeURIComponent(v));
   }
 }
-setTimeout(conferirVersao,1500);
-setInterval(conferirVersao,5*60*1000);
-
-// ================= AJUDAS =================
-function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function dataHora(t){ try{ return new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){ return String(t||''); } }
-function hora(t){ return new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
-function diaCurto(t){ return new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}); }
-// AAAA-MM-DD de hoje menos n dias, no relogio de quem esta olhando.
-function diaISO(menosDias){
-  const d=new Date(Date.now()-(menosDias||0)*86400000);
-  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-}
-// "3h12" em vez de "192 minutos".
-function duracaoTexto(minutos){
-  const m=Math.max(0,Math.round(minutos||0));
-  if(m<1) return 'menos de 1 min';
-  if(m<60) return m+' min';
-  const h=Math.floor(m/60), r=m%60;
-  return h+'h'+(r?String(r).padStart(2,'0'):'');
-}
-const MODULO_ROTULO={compras:'🛒 Compras',financeiro:'💰 Financeiro',portal:'🏠 Portal',fabrica:'🏭 Fábrica',obra:'📋 Obra',crm:'🤝 CRM'};
-// Os nomes que o Worker grava no caderno, sem acento, e como aparecem aqui.
-const ACAO_ROTULO={
-  'entrou no sistema':'Entrou no sistema',
-  'senha errada':'Senha errada',
-  'codigo do autenticador errado':'Código do autenticador errado',
-  'barrado por muitas tentativas':'Barrado: muitas tentativas',
-  'codigo da auditoria errado':'Código errado na Auditoria',
-  'abriu a auditoria':'Abriu a Auditoria',
-  // Batidas na porta, recusadas pelo Worker (03/11/2026)
-  'pedido sem cracha':'Pediu dados sem login',
-  'cracha falso':'Crachá falso ou adulterado',
-  'pediu registro interno':'Procurou as senhas ou o caderno',
-  'pediu registro que nao existe':'Pediu um registro inventado',
-  'usuario desligado tentou usar':'Usuário desligado tentou usar',
-  'tentou abrir o que nao pode':'Tentou abrir o que não pode'
-};
-function rotuloDaAcao(a){ return ACAO_ROTULO[a]||a||'—'; }
-
-// ================= ABAS =================
-let abaAtual='resumo', _relogioAgora=null;
-const CADERNO_VISTAS={
-  entradas:{titulo:'Entradas no sistema',grupo:'entradas',
-    explica:'Cada vez que alguém entrou com usuário e senha. O "endereço" é a internet de onde a pessoa entrou, embaralhado: não mostra onde ela está, mas dá para ver se duas entradas vieram do mesmo lugar.'},
-  senhas:{titulo:'Senhas erradas',grupo:'senhas',
-    explica:'Tentativas de entrar que falharam. Quando o nome digitado não é de ninguém cadastrado, ele não fica anotado, porque pode ser a senha digitada no lugar errado. Muitas falhas seguidas do mesmo endereço podem ser alguém tentando adivinhar.'},
-  acessos:{titulo:'Quem abriu o quê',grupo:'acessos',
-    explica:'Quem abriu a ficha de um contrato, gerou ou baixou o contrato, abriu um negócio do CRM ou baixou a planilha do relatório.'}
-};
-function irPara(aba){
-  abaAtual=aba;
-  document.querySelectorAll('.aba').forEach(function(b){ b.classList.toggle('ativa',b.dataset.aba===aba); });
-  ['resumo','agora','tempo','caderno','tentativas','backups','vistoria','emergencia'].forEach(function(v){
-    const el=document.getElementById('v-'+v);
-    if(el) el.style.display=(v===aba||(v==='caderno'&&CADERNO_VISTAS[aba]))?'':'none';
+setTimeout(conferirVersao, 1500);
+setInterval(conferirVersao, 5 * 60 * 1e3);
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
   });
-  if(_relogioAgora){ clearInterval(_relogioAgora); _relogioAgora=null; }
-  if(aba==='resumo') carregarResumo();
-  if(aba==='agora'){ carregarAgora(); _relogioAgora=setInterval(carregarAgora,10000); }
-  if(aba==='tempo') carregarTempo();
-  if(aba==='backups') carregarBackups(false);
-  if(aba==='tentativas') carregarTentativas();
-  if(aba==='vistoria' &&!document.getElementById('vis-resultado').innerHTML)
-    document.getElementById('vis-resultado').innerHTML='<div class="vazio">Clique em "Fazer a vistoria agora".</div>';
-  if(CADERNO_VISTAS[aba]){
-    const v=CADERNO_VISTAS[aba];
-    document.getElementById('cad-titulo').textContent=v.titulo;
-    document.getElementById('cad-explica').textContent=v.explica;
-    document.getElementById('cad-busca').value='';
+}
+function dataHora(t) {
+  try {
+    return new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  } catch (e) {
+    return String(t || "");
+  }
+}
+function hora(t) {
+  return new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+}
+function diaCurto(t) {
+  return new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+}
+function diaISO(menosDias) {
+  const d = new Date(Date.now() - (menosDias || 0) * 864e5);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function duracaoTexto(minutos) {
+  const m = Math.max(0, Math.round(minutos || 0));
+  if (m < 1) return "menos de 1 min";
+  if (m < 60) return m + " min";
+  const h = Math.floor(m / 60), r = m % 60;
+  return h + "h" + (r ? String(r).padStart(2, "0") : "");
+}
+const MODULO_ROTULO = { compras: "🛒 Compras", financeiro: "💰 Financeiro", portal: "🏠 Portal", fabrica: "🏭 Fábrica", obra: "📋 Obra", crm: "🤝 CRM" };
+const ACAO_ROTULO = {
+  "entrou no sistema": "Entrou no sistema",
+  "senha errada": "Senha errada",
+  "codigo do autenticador errado": "Código do autenticador errado",
+  "barrado por muitas tentativas": "Barrado: muitas tentativas",
+  "codigo da auditoria errado": "Código errado na Auditoria",
+  "abriu a auditoria": "Abriu a Auditoria",
+  // Batidas na porta, recusadas pelo Worker (03/11/2026)
+  "pedido sem cracha": "Pediu dados sem login",
+  "cracha falso": "Crachá falso ou adulterado",
+  "pediu registro interno": "Procurou as senhas ou o caderno",
+  "pediu registro que nao existe": "Pediu um registro inventado",
+  "usuario desligado tentou usar": "Usuário desligado tentou usar",
+  "tentou abrir o que nao pode": "Tentou abrir o que não pode"
+};
+function rotuloDaAcao(a) {
+  return ACAO_ROTULO[a] || a || "—";
+}
+let abaAtual = "resumo", _relogioAgora = null;
+const CADERNO_VISTAS = {
+  entradas: {
+    titulo: "Entradas no sistema",
+    grupo: "entradas",
+    explica: 'Cada vez que alguém entrou com usuário e senha. O "endereço" é a internet de onde a pessoa entrou, embaralhado: não mostra onde ela está, mas dá para ver se duas entradas vieram do mesmo lugar.'
+  },
+  senhas: {
+    titulo: "Senhas erradas",
+    grupo: "senhas",
+    explica: "Tentativas de entrar que falharam. Quando o nome digitado não é de ninguém cadastrado, ele não fica anotado, porque pode ser a senha digitada no lugar errado. Muitas falhas seguidas do mesmo endereço podem ser alguém tentando adivinhar."
+  },
+  acessos: {
+    titulo: "Quem abriu o quê",
+    grupo: "acessos",
+    explica: "Quem abriu a ficha de um contrato, gerou ou baixou o contrato, abriu um negócio do CRM ou baixou a planilha do relatório."
+  }
+};
+function irPara(aba) {
+  abaAtual = aba;
+  document.querySelectorAll(".aba").forEach(function(b) {
+    b.classList.toggle("ativa", b.dataset.aba === aba);
+  });
+  ["resumo", "agora", "tempo", "caderno", "tentativas", "backups", "vistoria", "emergencia"].forEach(function(v) {
+    const el = document.getElementById("v-" + v);
+    if (el) el.style.display = v === aba || v === "caderno" && CADERNO_VISTAS[aba] ? "" : "none";
+  });
+  if (_relogioAgora) {
+    clearInterval(_relogioAgora);
+    _relogioAgora = null;
+  }
+  if (aba === "resumo") carregarResumo();
+  if (aba === "agora") {
+    carregarAgora();
+    _relogioAgora = setInterval(carregarAgora, 1e4);
+  }
+  if (aba === "tempo") carregarTempo();
+  if (aba === "backups") carregarBackups(false);
+  if (aba === "tentativas") carregarTentativas();
+  if (aba === "vistoria" && !document.getElementById("vis-resultado").innerHTML)
+    document.getElementById("vis-resultado").innerHTML = '<div class="vazio">Clique em "Fazer a vistoria agora".</div>';
+  if (CADERNO_VISTAS[aba]) {
+    const v = CADERNO_VISTAS[aba];
+    document.getElementById("cad-titulo").textContent = v.titulo;
+    document.getElementById("cad-explica").textContent = v.explica;
+    document.getElementById("cad-busca").value = "";
     carregarCaderno();
   }
 }
-
-// ================= O CADERNO =================
-let _caderno={lista:[],total:0,caderno:false};
-// Sem a marca 'caderno', quem respondeu foi o Worker antigo, com a lista de
-// 4.000 misturada: as vistas mostrariam a mesma coisa com titulo errado.
-async function lerDoCaderno(corpo){
-  const j=await pedir('ler-acessos',corpo);
-  if(!j.caderno) throw new Error('o caderno de acessos ainda não está ligado no Worker publicado no Cloudflare');
+let _caderno = { lista: [], total: 0, caderno: false };
+async function lerDoCaderno(corpo) {
+  const j = await pedir("ler-acessos", corpo);
+  if (!j.caderno) throw new Error("o caderno de acessos ainda não está ligado no Worker publicado no Cloudflare");
   return j;
 }
-function limparDatas(){ document.getElementById('cad-de').value=''; document.getElementById('cad-ate').value=''; carregarCaderno(); }
-async function carregarCaderno(){
-  const v=CADERNO_VISTAS[abaAtual]; if(!v) return;
-  const alvo=document.getElementById('cad-lista');
-  alvo.className='vazio'; alvo.textContent='Carregando...';
-  try{
-    const j=await lerDoCaderno({quantos:2000,grupo:v.grupo,
-      de:document.getElementById('cad-de').value||'',ate:document.getElementById('cad-ate').value||''});
-    _caderno={lista:Array.isArray(j.lista)?j.lista:[],total:j.total||0,caderno:true};
+function limparDatas() {
+  document.getElementById("cad-de").value = "";
+  document.getElementById("cad-ate").value = "";
+  carregarCaderno();
+}
+async function carregarCaderno() {
+  const v = CADERNO_VISTAS[abaAtual];
+  if (!v) return;
+  const alvo = document.getElementById("cad-lista");
+  alvo.className = "vazio";
+  alvo.textContent = "Carregando...";
+  try {
+    const j = await lerDoCaderno({
+      quantos: 2e3,
+      grupo: v.grupo,
+      de: document.getElementById("cad-de").value || "",
+      ate: document.getElementById("cad-ate").value || ""
+    });
+    _caderno = { lista: Array.isArray(j.lista) ? j.lista : [], total: j.total || 0, caderno: true };
     desenharCaderno();
-  }catch(e){ mostrarErro(alvo,e); }
+  } catch (e) {
+    mostrarErro(alvo, e);
+  }
 }
-function desenharCaderno(){
-  const v=CADERNO_VISTAS[abaAtual]; if(!v) return;
-  const alvo=document.getElementById('cad-lista');
-  // Sem acento e sem diferenca de maiuscula (29/10/2026): "joao" acha "João".
-  const sa=function(t){ return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); };
-  const busca=sa(document.getElementById('cad-busca').value||'').trim();
-  const lista=_caderno.lista.filter(function(x){
-    if(!busca) return true;
-    return sa([x.n,x.u,x.a,rotuloDaAcao(x.a),x.alvo].join(' ')).indexOf(busca)>=0;
+function desenharCaderno() {
+  const v = CADERNO_VISTAS[abaAtual];
+  if (!v) return;
+  const alvo = document.getElementById("cad-lista");
+  const sa = function(t) {
+    return String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  };
+  const busca = sa(document.getElementById("cad-busca").value || "").trim();
+  const lista = _caderno.lista.filter(function(x) {
+    if (!busca) return true;
+    return sa([x.n, x.u, x.a, rotuloDaAcao(x.a), x.alvo].join(" ")).indexOf(busca) >= 0;
   });
-  if(!lista.length){
-    alvo.className='vazio';
-    alvo.textContent='Nada anotado'+(busca?' com esse filtro':' neste período')+'.';
+  if (!lista.length) {
+    alvo.className = "vazio";
+    alvo.textContent = "Nada anotado" + (busca ? " com esse filtro" : " neste período") + ".";
     return;
   }
-  const corDaAcao=function(a){
-    if(a==='entrou no sistema') return 'pill-verde';
-    if(a==='barrado por muitas tentativas') return 'pill-vermelho';
-    if(a==='senha errada'||a==='codigo do autenticador errado'||a==='codigo da auditoria errado') return 'pill-ambar';
-    return 'pill-cinza';
+  const corDaAcao = function(a) {
+    if (a === "entrou no sistema") return "pill-verde";
+    if (a === "barrado por muitas tentativas") return "pill-vermelho";
+    if (a === "senha errada" || a === "codigo do autenticador errado" || a === "codigo da auditoria errado") return "pill-ambar";
+    return "pill-cinza";
   };
-  alvo.className='';
-  alvo.innerHTML='<div class="tabela-cx"><table class="tab"><thead><tr><th>Quando</th><th>Quem</th><th>O que</th><th>Onde</th></tr></thead><tbody>'+
-    lista.map(function(x){
-      return '<tr><td style="white-space:nowrap">'+esc(dataHora(x.t))+'</td>'+
-        '<td>'+esc(x.n||'')+(x.u&&x.u!==x.n?' <span class="sub">('+esc(x.u)+')</span>':'')+(!x.n&&!x.u?'—':'')+'</td>'+
-        '<td><span class="pill '+corDaAcao(x.a)+'">'+esc(rotuloDaAcao(x.a))+'</span>'+(x.antiga?' <span class="sub">(lista antiga)</span>':'')+'</td>'+
-        '<td>'+esc(x.alvo||'—')+'</td></tr>';
-    }).join('')+'</tbody></table></div>'+
-    '<div class="rodape">'+lista.length+' de '+_caderno.lista.length+' mostrados'+
-      (_caderno.total?' · '+_caderno.total+' no total para esta busca':'')+
-      (_caderno.lista.length<_caderno.total?' · mostra os 2.000 mais recentes; para ver os mais antigos, use as datas':'')+'.</div>';
+  alvo.className = "";
+  alvo.innerHTML = '<div class="tabela-cx"><table class="tab"><thead><tr><th>Quando</th><th>Quem</th><th>O que</th><th>Onde</th></tr></thead><tbody>' + lista.map(function(x) {
+    return '<tr><td style="white-space:nowrap">' + esc(dataHora(x.t)) + "</td><td>" + esc(x.n || "") + (x.u && x.u !== x.n ? ' <span class="sub">(' + esc(x.u) + ")</span>" : "") + (!x.n && !x.u ? "—" : "") + '</td><td><span class="pill ' + corDaAcao(x.a) + '">' + esc(rotuloDaAcao(x.a)) + "</span>" + (x.antiga ? ' <span class="sub">(lista antiga)</span>' : "") + "</td><td>" + esc(x.alvo || "—") + "</td></tr>";
+  }).join("") + '</tbody></table></div><div class="rodape">' + lista.length + " de " + _caderno.lista.length + " mostrados" + (_caderno.total ? " · " + _caderno.total + " no total para esta busca" : "") + (_caderno.lista.length < _caderno.total ? " · mostra os 2.000 mais recentes; para ver os mais antigos, use as datas" : "") + ".</div>";
 }
-
-// ================= TENTATIVAS DE INVASAO (pedido do Pedro, 03/11/2026) =================
-// Responde duas perguntas: alguem tentou entrar sem poder? E foi barrado?
-// Le do caderno as recusas (grupo 'tentativas': senhas erradas e batidas na
-// porta, anotadas pelo Worker) e as entradas de 90 dias, para separar o
-// endereco de quem trabalha aqui do de um estranho.
-const ACOES_TENTATIVA=['senha errada','codigo do autenticador errado','barrado por muitas tentativas','codigo da auditoria errado',
-  'pedido sem cracha','cracha falso','pediu registro interno','pediu registro que nao existe','usuario desligado tentou usar','tentou abrir o que nao pode'];
-const ACOES_SENHA_ERRADA=['senha errada','codigo do autenticador errado','codigo da auditoria errado'];
-const ACOES_SEM_LOGIN=['pedido sem cracha','cracha falso','pediu registro interno','pediu registro que nao existe'];
-const ACOES_DE_DENTRO=['usuario desligado tentou usar','tentou abrir o que nao pode'];
-function enderecoDe(alvo){ const m=/endereco ([0-9a-f]{8})/.exec(String(alvo||'')); return m?m[1]:''; }
-
-async function lerTentativas(dias){
-  const r=await Promise.all([
-    lerDoCaderno({quantos:2000,grupo:'tentativas',de:diaISO(dias)}),
-    lerDoCaderno({quantos:2000,grupo:'entradas',de:diaISO(90)})
+const ACOES_TENTATIVA = [
+  "senha errada",
+  "codigo do autenticador errado",
+  "barrado por muitas tentativas",
+  "codigo da auditoria errado",
+  "pedido sem cracha",
+  "cracha falso",
+  "pediu registro interno",
+  "pediu registro que nao existe",
+  "usuario desligado tentou usar",
+  "tentou abrir o que nao pode"
+];
+const ACOES_SENHA_ERRADA = ["senha errada", "codigo do autenticador errado", "codigo da auditoria errado"];
+const ACOES_SEM_LOGIN = ["pedido sem cracha", "cracha falso", "pediu registro interno", "pediu registro que nao existe"];
+const ACOES_DE_DENTRO = ["usuario desligado tentou usar", "tentou abrir o que nao pode"];
+function enderecoDe(alvo) {
+  const m = /endereco ([0-9a-f]{8})/.exec(String(alvo || ""));
+  return m ? m[1] : "";
+}
+async function lerTentativas(dias) {
+  const r = await Promise.all([
+    lerDoCaderno({ quantos: 2e3, grupo: "tentativas", de: diaISO(dias) }),
+    lerDoCaderno({ quantos: 2e3, grupo: "entradas", de: diaISO(90) })
   ]);
-  const bruta=r[0].lista||[], entradas=r[1].lista||[];
-  // O Worker de antes de 03/11 nao conhece o grupo e devolve o caderno inteiro, misturado.
-  const workerVelho=bruta.some(function(x){ return ACOES_TENTATIVA.indexOf(x.a)<0; });
-  const lista=bruta.filter(function(x){ return ACOES_TENTATIVA.indexOf(x.a)>=0; });
-  // Quem ja entrou de cada endereco nos ultimos 90 dias.
-  const conhecidos={};
-  entradas.forEach(function(x){ const k=enderecoDe(x.alvo); if(k) (conhecidos[k]=conhecidos[k]||{})[x.n||x.u||'?']=1; });
-  // O unico jeito de uma tentativa "passar": errar a senha 3 vezes ou mais e
-  // entrar logo depois (1 hora), do mesmo endereco. Quase sempre e a propria
-  // pessoa lembrando a senha, mas so ela pode confirmar.
-  const suspeitas=[], desde=Date.now()-dias*86400000;
-  entradas.forEach(function(en){
-    const k=enderecoDe(en.alvo), tE=new Date(en.t).getTime();
-    if(!k||tE<desde) return;
-    const erros=lista.filter(function(x){ const tx=new Date(x.t).getTime();
-      return enderecoDe(x.alvo)===k && ACOES_SENHA_ERRADA.indexOf(x.a)>=0 && tx<tE && tE-tx<3600000; });
-    if(erros.length>=3) suspeitas.push({entrada:en,erros:erros});
+  const bruta = r[0].lista || [], entradas = r[1].lista || [];
+  const workerVelho = bruta.some(function(x) {
+    return ACOES_TENTATIVA.indexOf(x.a) < 0;
   });
-  return {lista:lista,conhecidos:conhecidos,suspeitas:suspeitas,workerVelho:workerVelho};
+  const lista = bruta.filter(function(x) {
+    return ACOES_TENTATIVA.indexOf(x.a) >= 0;
+  });
+  const conhecidos = {};
+  entradas.forEach(function(x) {
+    const k = enderecoDe(x.alvo);
+    if (k) (conhecidos[k] = conhecidos[k] || {})[x.n || x.u || "?"] = 1;
+  });
+  const suspeitas = [], desde = Date.now() - dias * 864e5;
+  entradas.forEach(function(en) {
+    const k = enderecoDe(en.alvo), tE = new Date(en.t).getTime();
+    if (!k || tE < desde) return;
+    const erros = lista.filter(function(x) {
+      const tx = new Date(x.t).getTime();
+      return enderecoDe(x.alvo) === k && ACOES_SENHA_ERRADA.indexOf(x.a) >= 0 && tx < tE && tE - tx < 36e5;
+    });
+    if (erros.length >= 3) suspeitas.push({ entrada: en, erros });
+  });
+  return { lista, conhecidos, suspeitas, workerVelho };
 }
-
-async function carregarTentativas(){
-  const cx=['tent-cards','tent-enderecos','tent-lista'].map(function(id){ return document.getElementById(id); });
-  cx.forEach(function(a){ a.className='vazio'; a.textContent='Carregando...'; });
-  const dias=parseInt(document.getElementById('tent-periodo').value,10)||7;
+async function carregarTentativas() {
+  const cx = ["tent-cards", "tent-enderecos", "tent-lista"].map(function(id) {
+    return document.getElementById(id);
+  });
+  cx.forEach(function(a) {
+    a.className = "vazio";
+    a.textContent = "Carregando...";
+  });
+  const dias = parseInt(document.getElementById("tent-periodo").value, 10) || 7;
   let d;
-  try{ d=await lerTentativas(dias); }catch(e){ cx.forEach(function(a){ mostrarErro(a,e); }); return; }
-  if(d.workerVelho){
-    cx.forEach(function(a){ a.className=''; a.innerHTML=''; });
-    cx[0].innerHTML='<div class="erro">O Worker publicado no Cloudflare ainda não separa as tentativas. Falta publicar o Worker novo (de 03/11/2026).</div>';
+  try {
+    d = await lerTentativas(dias);
+  } catch (e) {
+    cx.forEach(function(a) {
+      mostrarErro(a, e);
+    });
     return;
   }
-  const L=d.lista, tem=function(lista){ return function(x){ return lista.indexOf(x.a)>=0; }; };
-  const senhas=L.filter(tem(ACOES_SENHA_ERRADA)).length;
-  const bloqueios=L.filter(function(x){ return x.a==='barrado por muitas tentativas'; }).length;
-  const semLogin=L.filter(tem(ACOES_SEM_LOGIN));
-  const deDentro=L.filter(tem(ACOES_DE_DENTRO)).length;
-
-  // Agrupa por endereco.
-  const grupos={};
-  L.forEach(function(x){
-    const k=enderecoDe(x.alvo)||'';
-    const g=grupos[k]=grupos[k]||{k:k,itens:[],tipos:{},quem:{}};
-    g.itens.push(x); g.tipos[x.a]=(g.tipos[x.a]||0)+1;
-    if(x.n||x.u) g.quem[x.n||x.u]=1;
-  });
-  const lista=Object.keys(grupos).map(function(k){
-    const g=grupos[k];
-    const ts=g.itens.map(function(x){ return new Date(x.t).getTime(); }).sort(function(a,b){ return a-b; });
-    g.primeira=ts[0]; g.ultima=ts[ts.length-1];
-    g.conhecido=!!(k&&d.conhecidos[k]);
-    g.rajada=false;
-    for(let i=0,j=0;i<ts.length;i++){ while(ts[i]-ts[j]>15*60000) j++; if(i-j+1>=5){ g.rajada=true; break; } }
-    g.madrugada=ts.some(function(t){ return new Date(t).getHours()<5; });
-    return g;
-  }).sort(function(a,b){ return (a.conhecido-b.conhecido)||(b.itens.length-a.itens.length); });
-  const desconhecidos=lista.filter(function(g){ return g.k&&!g.conhecido; });
-  const graveDeFora=semLogin.some(function(x){ return (x.a==='cracha falso'||x.a==='pediu registro interno') && !d.conhecidos[enderecoDe(x.alvo)]; });
-
-  const cartao=function(classe,n,t,s){
-    return '<div class="card '+classe+'" style="cursor:default"><div class="card-n">'+esc(n)+'</div><div class="card-t">'+esc(t)+'</div><div class="card-s">'+esc(s)+'</div></div>';
+  if (d.workerVelho) {
+    cx.forEach(function(a) {
+      a.className = "";
+      a.innerHTML = "";
+    });
+    cx[0].innerHTML = '<div class="erro">O Worker publicado no Cloudflare ainda não separa as tentativas. Falta publicar o Worker novo (de 03/11/2026).</div>';
+    return;
+  }
+  const L = d.lista, tem = function(lista2) {
+    return function(x) {
+      return lista2.indexOf(x.a) >= 0;
+    };
   };
-  cx[0].className='cards'; cx[0].style.marginBottom='0';
-  cx[0].innerHTML=[
-    d.suspeitas.length
-      ? cartao('atencao',String(d.suspeitas.length),'Errou e depois entrou','Confira abaixo se foi a própria pessoa lembrando a senha.')
-      : cartao('ok','Nenhuma','Tentativa que passou',L.length?'Todas as '+L.length+' foram barradas pelo sistema.':'Ninguém tentou nada no período.'),
-    cartao(bloqueios||senhas>=10?'atencao':'ok',String(senhas),'Senhas ou códigos errados',
-      bloqueios?bloqueios+' bloqueio(s) automático(s) por errar demais.':'Nenhum bloqueio automático.'),
-    cartao(graveDeFora?'alerta':(semLogin.length?'atencao':'ok'),String(semLogin.length),'Pedidos sem login',
-      graveDeFora?'Alguém de fora tentou crachá falso ou procurou as senhas. Foi recusado.':'Pedidos de dados sem crachá. Todos recusados.'),
-    cartao(deDentro?'atencao':'ok',String(deDentro),'De dentro','Usuário desligado ou alguém tentando abrir o que o acesso não inclui.'),
-    cartao(desconhecidos.length?'atencao':'ok',String(desconhecidos.length),'Endereços desconhecidos','De onde ninguém da equipe entrou nos últimos 90 dias.')
-  ].join('');
-
-  // De onde vieram
-  let html='';
-  if(d.suspeitas.length){
-    html+='<div class="man-box" style="background:var(--amber-light);border-color:#f0d9a8;font-size:13px;margin-bottom:10px"><b>Errou a senha e depois entrou, do mesmo endereço:</b><ul style="margin:6px 0 0 18px">'+
-      d.suspeitas.map(function(s){
-        return '<li>'+esc(dataHora(s.entrada.t))+': '+s.erros.length+' erro(s) e depois entrou como <b>'+esc(s.entrada.n||s.entrada.u||'?')+'</b> (endereço '+esc(enderecoDe(s.entrada.alvo))+'). Se não foi essa pessoa, troque a senha dela.</li>';
-      }).join('')+'</ul></div>';
+  const senhas = L.filter(tem(ACOES_SENHA_ERRADA)).length;
+  const bloqueios = L.filter(function(x) {
+    return x.a === "barrado por muitas tentativas";
+  }).length;
+  const semLogin = L.filter(tem(ACOES_SEM_LOGIN));
+  const deDentro = L.filter(tem(ACOES_DE_DENTRO)).length;
+  const grupos = {};
+  L.forEach(function(x) {
+    const k = enderecoDe(x.alvo) || "";
+    const g = grupos[k] = grupos[k] || { k, itens: [], tipos: {}, quem: {} };
+    g.itens.push(x);
+    g.tipos[x.a] = (g.tipos[x.a] || 0) + 1;
+    if (x.n || x.u) g.quem[x.n || x.u] = 1;
+  });
+  const lista = Object.keys(grupos).map(function(k) {
+    const g = grupos[k];
+    const ts = g.itens.map(function(x) {
+      return new Date(x.t).getTime();
+    }).sort(function(a, b) {
+      return a - b;
+    });
+    g.primeira = ts[0];
+    g.ultima = ts[ts.length - 1];
+    g.conhecido = !!(k && d.conhecidos[k]);
+    g.rajada = false;
+    for (let i = 0, j = 0; i < ts.length; i++) {
+      while (ts[i] - ts[j] > 15 * 6e4) j++;
+      if (i - j + 1 >= 5) {
+        g.rajada = true;
+        break;
+      }
+    }
+    g.madrugada = ts.some(function(t) {
+      return new Date(t).getHours() < 5;
+    });
+    return g;
+  }).sort(function(a, b) {
+    return a.conhecido - b.conhecido || b.itens.length - a.itens.length;
+  });
+  const desconhecidos = lista.filter(function(g) {
+    return g.k && !g.conhecido;
+  });
+  const graveDeFora = semLogin.some(function(x) {
+    return (x.a === "cracha falso" || x.a === "pediu registro interno") && !d.conhecidos[enderecoDe(x.alvo)];
+  });
+  const cartao = function(classe, n, t, s) {
+    return '<div class="card ' + classe + '" style="cursor:default"><div class="card-n">' + esc(n) + '</div><div class="card-t">' + esc(t) + '</div><div class="card-s">' + esc(s) + "</div></div>";
+  };
+  cx[0].className = "cards";
+  cx[0].style.marginBottom = "0";
+  cx[0].innerHTML = [
+    d.suspeitas.length ? cartao("atencao", String(d.suspeitas.length), "Errou e depois entrou", "Confira abaixo se foi a própria pessoa lembrando a senha.") : cartao("ok", "Nenhuma", "Tentativa que passou", L.length ? "Todas as " + L.length + " foram barradas pelo sistema." : "Ninguém tentou nada no período."),
+    cartao(
+      bloqueios || senhas >= 10 ? "atencao" : "ok",
+      String(senhas),
+      "Senhas ou códigos errados",
+      bloqueios ? bloqueios + " bloqueio(s) automático(s) por errar demais." : "Nenhum bloqueio automático."
+    ),
+    cartao(
+      graveDeFora ? "alerta" : semLogin.length ? "atencao" : "ok",
+      String(semLogin.length),
+      "Pedidos sem login",
+      graveDeFora ? "Alguém de fora tentou crachá falso ou procurou as senhas. Foi recusado." : "Pedidos de dados sem crachá. Todos recusados."
+    ),
+    cartao(deDentro ? "atencao" : "ok", String(deDentro), "De dentro", "Usuário desligado ou alguém tentando abrir o que o acesso não inclui."),
+    cartao(desconhecidos.length ? "atencao" : "ok", String(desconhecidos.length), "Endereços desconhecidos", "De onde ninguém da equipe entrou nos últimos 90 dias.")
+  ].join("");
+  let html = "";
+  if (d.suspeitas.length) {
+    html += '<div class="man-box" style="background:var(--amber-light);border-color:#f0d9a8;font-size:13px;margin-bottom:10px"><b>Errou a senha e depois entrou, do mesmo endereço:</b><ul style="margin:6px 0 0 18px">' + d.suspeitas.map(function(s) {
+      return "<li>" + esc(dataHora(s.entrada.t)) + ": " + s.erros.length + " erro(s) e depois entrou como <b>" + esc(s.entrada.n || s.entrada.u || "?") + "</b> (endereço " + esc(enderecoDe(s.entrada.alvo)) + "). Se não foi essa pessoa, troque a senha dela.</li>";
+    }).join("") + "</ul></div>";
   }
-  if(!lista.length){
-    cx[1].className='vazio'; cx[1].textContent='Nenhuma tentativa neste período.';
+  if (!lista.length) {
+    cx[1].className = "vazio";
+    cx[1].textContent = "Nenhuma tentativa neste período.";
   } else {
-    cx[1].className='';
-    cx[1].innerHTML=html+'<div class="tabela-cx"><table class="tab"><thead><tr><th>Endereço</th><th>Quem já entrou daqui</th><th>O que tentou</th><th>Quando</th><th>Sinais</th><th>Resultado</th></tr></thead><tbody>'+
-      lista.map(function(g){
-        const nomes=g.conhecido?Object.keys(d.conhecidos[g.k]).join(', '):'';
-        const tipos=Object.keys(g.tipos).map(function(a){ return esc(rotuloDaAcao(a))+(g.tipos[a]>1?' <b>×'+g.tipos[a]+'</b>':''); }).join('<br>');
-        const quando=dataHora(g.primeira)+(g.ultima!==g.primeira?' a '+dataHora(g.ultima):'');
-        const sinais=(g.rajada?'<span class="pill pill-vermelho">Rajada</span> ':'')+(g.madrugada?'<span class="pill pill-ambar">Madrugada</span>':'');
-        return '<tr><td style="white-space:nowrap"><code>'+esc(g.k||'sem endereço')+'</code><br>'+
-          (g.k?(g.conhecido?'<span class="pill pill-verde">Conhecido</span>':'<span class="pill pill-vermelho">Desconhecido</span>'):'')+'</td>'+
-          '<td>'+(nomes?esc(nomes):'<span class="sub">ninguém</span>')+'</td>'+
-          '<td>'+tipos+(Object.keys(g.quem).length?'<div class="sub">como: '+esc(Object.keys(g.quem).join(', '))+'</div>':'')+'</td>'+
-          '<td>'+esc(quando)+'</td><td>'+(sinais||'—')+'</td>'+
-          '<td><span class="pill pill-verde">Barrado ✓</span></td></tr>';
-      }).join('')+'</tbody></table></div>';
+    cx[1].className = "";
+    cx[1].innerHTML = html + '<div class="tabela-cx"><table class="tab"><thead><tr><th>Endereço</th><th>Quem já entrou daqui</th><th>O que tentou</th><th>Quando</th><th>Sinais</th><th>Resultado</th></tr></thead><tbody>' + lista.map(function(g) {
+      const nomes = g.conhecido ? Object.keys(d.conhecidos[g.k]).join(", ") : "";
+      const tipos = Object.keys(g.tipos).map(function(a) {
+        return esc(rotuloDaAcao(a)) + (g.tipos[a] > 1 ? " <b>×" + g.tipos[a] + "</b>" : "");
+      }).join("<br>");
+      const quando = dataHora(g.primeira) + (g.ultima !== g.primeira ? " a " + dataHora(g.ultima) : "");
+      const sinais = (g.rajada ? '<span class="pill pill-vermelho">Rajada</span> ' : "") + (g.madrugada ? '<span class="pill pill-ambar">Madrugada</span>' : "");
+      return '<tr><td style="white-space:nowrap"><code>' + esc(g.k || "sem endereço") + "</code><br>" + (g.k ? g.conhecido ? '<span class="pill pill-verde">Conhecido</span>' : '<span class="pill pill-vermelho">Desconhecido</span>' : "") + "</td><td>" + (nomes ? esc(nomes) : '<span class="sub">ninguém</span>') + "</td><td>" + tipos + (Object.keys(g.quem).length ? '<div class="sub">como: ' + esc(Object.keys(g.quem).join(", ")) + "</div>" : "") + "</td><td>" + esc(quando) + "</td><td>" + (sinais || "—") + '</td><td><span class="pill pill-verde">Barrado ✓</span></td></tr>';
+    }).join("") + "</tbody></table></div>";
   }
-
-  // Uma por uma
-  if(!L.length){ cx[2].className='vazio'; cx[2].textContent='Nada anotado neste período.'; return; }
-  const mostra=L.slice(0,300);
-  cx[2].className='';
-  cx[2].innerHTML='<div class="tabela-cx"><table class="tab"><thead><tr><th>Quando</th><th>Quem</th><th>O que</th><th>Detalhe</th><th>Resultado</th></tr></thead><tbody>'+
-    mostra.map(function(x){
-      return '<tr><td style="white-space:nowrap">'+esc(dataHora(x.t))+'</td>'+
-        '<td>'+esc(x.n||x.u||'—')+'</td>'+
-        '<td>'+esc(rotuloDaAcao(x.a))+'</td>'+
-        '<td class="sub">'+esc(x.alvo||'—')+'</td>'+
-        '<td><span class="pill pill-verde">'+(x.a==='barrado por muitas tentativas'?'Bloqueado ✓':'Barrado ✓')+'</span></td></tr>';
-    }).join('')+'</tbody></table></div>'+
-    '<div class="rodape">'+mostra.length+' de '+L.length+' mostradas. Pedidos sem login repetidos do mesmo endereço são anotados no máximo uma vez a cada 10 minutos, para o caderno não encher.</div>';
+  if (!L.length) {
+    cx[2].className = "vazio";
+    cx[2].textContent = "Nada anotado neste período.";
+    return;
+  }
+  const mostra = L.slice(0, 300);
+  cx[2].className = "";
+  cx[2].innerHTML = '<div class="tabela-cx"><table class="tab"><thead><tr><th>Quando</th><th>Quem</th><th>O que</th><th>Detalhe</th><th>Resultado</th></tr></thead><tbody>' + mostra.map(function(x) {
+    return '<tr><td style="white-space:nowrap">' + esc(dataHora(x.t)) + "</td><td>" + esc(x.n || x.u || "—") + "</td><td>" + esc(rotuloDaAcao(x.a)) + '</td><td class="sub">' + esc(x.alvo || "—") + '</td><td><span class="pill pill-verde">' + (x.a === "barrado por muitas tentativas" ? "Bloqueado ✓" : "Barrado ✓") + "</span></td></tr>";
+  }).join("") + '</tbody></table></div><div class="rodape">' + mostra.length + " de " + L.length + " mostradas. Pedidos sem login repetidos do mesmo endereço são anotados no máximo uma vez a cada 10 minutos, para o caderno não encher.</div>";
 }
-
-// ================= AGORA NO SISTEMA =================
-// A lista de sessoes e UMA SO para teste e producao; cada sessao diz o ambiente.
-let _sessoes=null;
-async function lerSessoes(){
-  _sessoes=await pedir('sessao-lista',{ambiente:AMBIENTE},'sessions');
+let _sessoes = null;
+async function lerSessoes() {
+  _sessoes = await pedir("sessao-lista", { ambiente: AMBIENTE }, "sessions");
   return _sessoes;
 }
-async function carregarAgora(){
-  const alvo=document.getElementById('agora-lista');
-  try{
-    const d=await lerSessoes();
-    const ativas=(d.ativas||[]).filter(function(s){ return Date.now()-s.ts<60*60*1000; });
-    if(!ativas.length){ alvo.className='vazio'; alvo.textContent='Ninguém no sistema agora.'; return; }
-    // Uma linha por pessoa (pelo nome) e ambiente, com o ultimo lugar onde ela deu sinal.
-    const porPessoa={};
-    ativas.forEach(function(s){
-      const amb=s.ambiente||'producao';
-      const chave=(s.nome||s.username||'').toLowerCase().replace(/\s+/g,' ').trim()+'|'+amb;
-      const g=porPessoa[chave]||(porPessoa[chave]={ultima:s,inicio:s.inicio||s.ts,ids:[],ambiente:amb});
-      if(s.ts>g.ultima.ts) g.ultima=s;
-      g.inicio=Math.min(g.inicio,s.inicio||s.ts);
-      if(g.ids.indexOf(s.sessionId)<0) g.ids.push(s.sessionId);
+async function carregarAgora() {
+  const alvo = document.getElementById("agora-lista");
+  try {
+    const d = await lerSessoes();
+    const ativas = (d.ativas || []).filter(function(s) {
+      return Date.now() - s.ts < 60 * 60 * 1e3;
     });
-    const pessoas=Object.values(porPessoa).sort(function(a,b){ return b.ultima.ts-a.ultima.ts; });
-    alvo.className='';
-    alvo.innerHTML=pessoas.map(function(g,i){
-      const s=g.ultima;
-      const min=Math.floor((Date.now()-s.ts)/60000);
-      const recente=min<=10;
-      const tempo=min<1?'agora mesmo':(min===1?'há 1 minuto':'há '+min+' minutos');
-      return '<div class="pessoa"><div class="bolinha" style="background:'+(recente?'var(--green)':'var(--amber)')+'"></div>'+
-        '<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">'+esc(s.nome||s.username)+'</div>'+
-        '<div class="sub">'+esc(MODULO_ROTULO[s.sistema]||s.sistema||'')+' · '+(recente?'ativo '+tempo:'<span style="color:var(--amber)">sem sinal '+tempo+'</span>')+
-          (g.ambiente==='teste'?' · <span style="color:var(--amber)">ambiente de teste</span>':'')+'</div>'+
-        '<div class="sub">Operando há <b>'+duracaoTexto((Date.now()-g.inicio)/60000)+'</b> · entrou às '+hora(g.inicio)+'</div></div>'+
-        '<button class="btn btn-red btn-sm" data-i="'+i+'">Deslogar</button></div>';
-    }).join('');
-    alvo.querySelectorAll('button[data-i]').forEach(function(b){
-      const g=pessoas[Number(b.dataset.i)];
-      b.onclick=function(){ deslogar(g.ids, g.ultima.nome||g.ultima.username); };
+    if (!ativas.length) {
+      alvo.className = "vazio";
+      alvo.textContent = "Ninguém no sistema agora.";
+      return;
+    }
+    const porPessoa = {};
+    ativas.forEach(function(s) {
+      const amb = s.ambiente || "producao";
+      const chave = (s.nome || s.username || "").toLowerCase().replace(/\s+/g, " ").trim() + "|" + amb;
+      const g = porPessoa[chave] || (porPessoa[chave] = { ultima: s, inicio: s.inicio || s.ts, ids: [], ambiente: amb });
+      if (s.ts > g.ultima.ts) g.ultima = s;
+      g.inicio = Math.min(g.inicio, s.inicio || s.ts);
+      if (g.ids.indexOf(s.sessionId) < 0) g.ids.push(s.sessionId);
     });
-  }catch(e){ mostrarErro(alvo,e); }
+    const pessoas = Object.values(porPessoa).sort(function(a, b) {
+      return b.ultima.ts - a.ultima.ts;
+    });
+    alvo.className = "";
+    alvo.innerHTML = pessoas.map(function(g, i) {
+      const s = g.ultima;
+      const min = Math.floor((Date.now() - s.ts) / 6e4);
+      const recente = min <= 10;
+      const tempo = min < 1 ? "agora mesmo" : min === 1 ? "há 1 minuto" : "há " + min + " minutos";
+      return '<div class="pessoa"><div class="bolinha" style="background:' + (recente ? "var(--green)" : "var(--amber)") + '"></div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">' + esc(s.nome || s.username) + '</div><div class="sub">' + esc(MODULO_ROTULO[s.sistema] || s.sistema || "") + " · " + (recente ? "ativo " + tempo : '<span style="color:var(--amber)">sem sinal ' + tempo + "</span>") + (g.ambiente === "teste" ? ' · <span style="color:var(--amber)">ambiente de teste</span>' : "") + '</div><div class="sub">Operando há <b>' + duracaoTexto((Date.now() - g.inicio) / 6e4) + "</b> · entrou às " + hora(g.inicio) + '</div></div><button class="btn btn-red btn-sm" data-i="' + i + '">Deslogar</button></div>';
+    }).join("");
+    alvo.querySelectorAll("button[data-i]").forEach(function(b) {
+      const g = pessoas[Number(b.dataset.i)];
+      b.onclick = function() {
+        deslogar(g.ids, g.ultima.nome || g.ultima.username);
+      };
+    });
+  } catch (e) {
+    mostrarErro(alvo, e);
+  }
 }
-async function deslogar(ids, nome){
-  if(!await confirmarSistema('Deslogar '+nome+'? A pessoa volta para a tela de entrada.')) return;
-  try{
-    await pedir('sessao-derrubar',{ambiente:AMBIENTE,ids:ids},'sessions');
-    avisoSistema(nome+' vai ser desconectado(a) assim que a tela der sinal, em poucos segundos.\n\n'+
-      'Se o computador estiver suspenso ou o navegador fechado, acontece quando ele voltar.');
-    setTimeout(carregarAgora,2000);
-  }catch(e){ avisoSistema('Não consegui deslogar: '+e.message); }
+async function deslogar(ids, nome) {
+  if (!await confirmarSistema("Deslogar " + nome + "? A pessoa volta para a tela de entrada.")) return;
+  try {
+    await pedir("sessao-derrubar", { ambiente: AMBIENTE, ids }, "sessions");
+    avisoSistema(nome + " vai ser desconectado(a) assim que a tela der sinal, em poucos segundos.\n\nSe o computador estiver suspenso ou o navegador fechado, acontece quando ele voltar.");
+    setTimeout(carregarAgora, 2e3);
+  } catch (e) {
+    avisoSistema("Não consegui deslogar: " + e.message);
+  }
 }
-
-// ================= TEMPO DE USO =================
-function motivoTexto(motivo){
-  if(motivo==='parou') return '<span style="color:var(--amber)">• parou de usar</span>';
-  if(motivo==='deslogado') return '<span style="color:var(--red)">• deslogado</span>';
-  if(motivo==='outro-login') return '<span style="color:var(--red)">• entrou em outro lugar</span>';
-  return '';
+function motivoTexto(motivo) {
+  if (motivo === "parou") return '<span style="color:var(--amber)">• parou de usar</span>';
+  if (motivo === "deslogado") return '<span style="color:var(--red)">• deslogado</span>';
+  if (motivo === "outro-login") return '<span style="color:var(--red)">• entrou em outro lugar</span>';
+  return "";
 }
-async function carregarTempo(){
-  const alvo=document.getElementById('tempo-lista');
-  alvo.className='vazio'; alvo.textContent='Carregando...';
-  try{
-    const d=await lerSessoes();
-    const periodo=document.getElementById('tempo-periodo').value;
-    let desde=0;
-    if(periodo==='hoje'){ const h=new Date(); h.setHours(0,0,0,0); desde=h.getTime(); }
-    else if(periodo==='7') desde=Date.now()-7*86400000;
-    else if(periodo==='30') desde=Date.now()-30*86400000;
-    const agora=Date.now();
-    const periodos=[]
-      .concat((d.encerradas||[]).map(function(s){ return {nome:s.nome,sistema:s.sistema,inicio:s.inicio,fim:s.fim,minutos:s.minutos,motivo:s.motivo,aberta:false}; }))
-      .concat((d.ativas||[]).map(function(s){ return {nome:s.nome,sistema:s.sistema,inicio:s.inicio||s.ts,fim:agora,minutos:Math.round((agora-(s.inicio||s.ts))/60000),motivo:'',aberta:true}; }))
-      .filter(function(p){ return p.inicio>=desde; });
-    if(!periodos.length){ alvo.className='vazio'; alvo.textContent='Nada registrado neste período.'; return; }
-    const porPessoa={};
-    periodos.forEach(function(p){
-      const n=p.nome||'—';
-      const g=porPessoa[n]||(porPessoa[n]={total:0,modulos:{},periodos:[]});
-      g.total+=p.minutos||0;
-      g.modulos[p.sistema]=(g.modulos[p.sistema]||0)+(p.minutos||0);
+async function carregarTempo() {
+  const alvo = document.getElementById("tempo-lista");
+  alvo.className = "vazio";
+  alvo.textContent = "Carregando...";
+  try {
+    const d = await lerSessoes();
+    const periodo = document.getElementById("tempo-periodo").value;
+    let desde = 0;
+    if (periodo === "hoje") {
+      const h = /* @__PURE__ */ new Date();
+      h.setHours(0, 0, 0, 0);
+      desde = h.getTime();
+    } else if (periodo === "7") desde = Date.now() - 7 * 864e5;
+    else if (periodo === "30") desde = Date.now() - 30 * 864e5;
+    const agora = Date.now();
+    const periodos = [].concat((d.encerradas || []).map(function(s) {
+      return { nome: s.nome, sistema: s.sistema, inicio: s.inicio, fim: s.fim, minutos: s.minutos, motivo: s.motivo, aberta: false };
+    })).concat((d.ativas || []).map(function(s) {
+      return { nome: s.nome, sistema: s.sistema, inicio: s.inicio || s.ts, fim: agora, minutos: Math.round((agora - (s.inicio || s.ts)) / 6e4), motivo: "", aberta: true };
+    })).filter(function(p) {
+      return p.inicio >= desde;
+    });
+    if (!periodos.length) {
+      alvo.className = "vazio";
+      alvo.textContent = "Nada registrado neste período.";
+      return;
+    }
+    const porPessoa = {};
+    periodos.forEach(function(p) {
+      const n = p.nome || "—";
+      const g = porPessoa[n] || (porPessoa[n] = { total: 0, modulos: {}, periodos: [] });
+      g.total += p.minutos || 0;
+      g.modulos[p.sistema] = (g.modulos[p.sistema] || 0) + (p.minutos || 0);
       g.periodos.push(p);
     });
-    const nomes=Object.keys(porPessoa).sort(function(a,b){ return porPessoa[b].total-porPessoa[a].total; });
-    alvo.className='';
-    alvo.innerHTML=nomes.map(function(n){
-      const p=porPessoa[n];
-      const mods=Object.keys(p.modulos).sort(function(a,b){ return p.modulos[b]-p.modulos[a]; })
-        .map(function(m){ return '<span class="pill pill-cinza">'+esc(MODULO_ROTULO[m]||m)+' '+duracaoTexto(p.modulos[m])+'</span>'; }).join(' ');
-      const linhas=p.periodos.sort(function(a,b){ return b.inicio-a.inicio; }).map(function(x){
-        return '<div class="sub" style="padding:2px 0">'+diaCurto(x.inicio)+' · '+hora(x.inicio)+' → '+(x.aberta?'agora':hora(x.fim))+' · '+
-          esc(MODULO_ROTULO[x.sistema]||x.sistema)+' · <b>'+duracaoTexto(x.minutos)+'</b> '+
-          (x.aberta?'<span style="color:var(--green)">• em andamento</span>':motivoTexto(x.motivo))+'</div>';
-      }).join('');
-      return '<div class="pessoa" style="display:block"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">'+
-        '<b style="font-size:13px">'+esc(n)+'</b><b style="color:var(--green)">'+duracaoTexto(p.total)+'</b></div>'+
-        '<div style="margin:6px 0;display:flex;gap:5px;flex-wrap:wrap">'+mods+'</div>'+
-        '<details><summary class="sub" style="cursor:pointer">ver os '+p.periodos.length+' período(s)</summary>'+linhas+'</details></div>';
-    }).join('')+'<div class="rodape">'+periodos.length+' período(s).</div>';
-  }catch(e){ mostrarErro(alvo,e); }
+    const nomes = Object.keys(porPessoa).sort(function(a, b) {
+      return porPessoa[b].total - porPessoa[a].total;
+    });
+    alvo.className = "";
+    alvo.innerHTML = nomes.map(function(n) {
+      const p = porPessoa[n];
+      const mods = Object.keys(p.modulos).sort(function(a, b) {
+        return p.modulos[b] - p.modulos[a];
+      }).map(function(m) {
+        return '<span class="pill pill-cinza">' + esc(MODULO_ROTULO[m] || m) + " " + duracaoTexto(p.modulos[m]) + "</span>";
+      }).join(" ");
+      const linhas = p.periodos.sort(function(a, b) {
+        return b.inicio - a.inicio;
+      }).map(function(x) {
+        return '<div class="sub" style="padding:2px 0">' + diaCurto(x.inicio) + " · " + hora(x.inicio) + " → " + (x.aberta ? "agora" : hora(x.fim)) + " · " + esc(MODULO_ROTULO[x.sistema] || x.sistema) + " · <b>" + duracaoTexto(x.minutos) + "</b> " + (x.aberta ? '<span style="color:var(--green)">• em andamento</span>' : motivoTexto(x.motivo)) + "</div>";
+      }).join("");
+      return '<div class="pessoa" style="display:block"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b style="font-size:13px">' + esc(n) + '</b><b style="color:var(--green)">' + duracaoTexto(p.total) + '</b></div><div style="margin:6px 0;display:flex;gap:5px;flex-wrap:wrap">' + mods + '</div><details><summary class="sub" style="cursor:pointer">ver os ' + p.periodos.length + " período(s)</summary>" + linhas + "</details></div>";
+    }).join("") + '<div class="rodape">' + periodos.length + " período(s).</div>";
+  } catch (e) {
+    mostrarErro(alvo, e);
+  }
 }
-
-// ================= BACKUPS =================
-let _backups=null;
-// Junta as linhas da mesma rodada: mesma origem, no mesmo minuto.
-function fmtBytes(n){
-  if(n==null||!isFinite(n)) return '—';
-  if(n<1024) return n+' bytes';
-  if(n<1048576) return (n/1024).toLocaleString('pt-BR',{maximumFractionDigits:0})+' KB';
-  return (n/1048576).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' MB';
+let _backups = null;
+function fmtBytes(n) {
+  if (n == null || !isFinite(n)) return "—";
+  if (n < 1024) return n + " bytes";
+  if (n < 1048576) return (n / 1024).toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + " KB";
+  return (n / 1048576).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " MB";
 }
-function somaTamanhos(r){
-  if(!r.tamanhos||r.tamanhos.some(function(x){ return x==null; })) return null;
-  return r.tamanhos.reduce(function(a,b){ return a+b; },0);
+function somaTamanhos(r) {
+  if (!r.tamanhos || r.tamanhos.some(function(x) {
+    return x == null;
+  })) return null;
+  return r.tamanhos.reduce(function(a, b) {
+    return a + b;
+  }, 0);
 }
-function rodadasDeBackup(lista){
-  const rodadas=[];
-  lista.forEach(function(b){
-    const t=new Date(b.created_at).getTime();
-    const r=rodadas.find(function(x){ return x.origem===b.origem && Math.abs(x.t-t)<60000; });
-    // Tamanho (16/10/2026): soma o de cada copia da rodada, quando o banco manda.
-    const tam=Number(b.tamanho);
-    if(r){ r.registros.push(b.sistema); r.tamanhos.push(isFinite(tam)?tam:null); }
-    else rodadas.push({t:t,origem:b.origem||'',registros:[b.sistema],tamanhos:[isFinite(tam)?tam:null]});
+function rodadasDeBackup(lista) {
+  const rodadas = [];
+  lista.forEach(function(b) {
+    const t = new Date(b.created_at).getTime();
+    const r = rodadas.find(function(x) {
+      return x.origem === b.origem && Math.abs(x.t - t) < 6e4;
+    });
+    const tam = Number(b.tamanho);
+    if (r) {
+      r.registros.push(b.sistema);
+      r.tamanhos.push(isFinite(tam) ? tam : null);
+    } else rodadas.push({ t, origem: b.origem || "", registros: [b.sistema], tamanhos: [isFinite(tam) ? tam : null] });
   });
-  return rodadas.sort(function(a,b){ return b.t-a.t; });
+  return rodadas.sort(function(a, b) {
+    return b.t - a.t;
+  });
 }
-async function lerBackups(forcar){
-  if(_backups&&!forcar) return _backups;
-  _backups=await pedir('ler-backups',{});
+async function lerBackups(forcar) {
+  if (_backups && !forcar) return _backups;
+  _backups = await pedir("ler-backups", {});
   return _backups;
 }
-async function carregarBackups(forcar){
-  const alvo=document.getElementById('bk-lista'), sit=document.getElementById('bk-situacao');
-  alvo.className='vazio'; alvo.textContent='Carregando...'; sit.innerHTML='';
-  try{
-    const d=await lerBackups(forcar);
-    const rodadas=rodadasDeBackup(d.lista||[]);
-    const s=situacaoDoBackup(rodadas);
-    sit.innerHTML='<div class="cards" style="margin-bottom:12px">'+
-      '<div class="card '+s.classe+'" style="cursor:default"><div class="card-n">'+esc(s.titulo)+'</div><div class="card-t">Último backup</div><div class="card-s">'+esc(s.texto)+'</div></div>'+
-      '<div class="card" style="cursor:default"><div class="card-n">'+(d.total!=null?d.total:'—')+'</div><div class="card-t">Cópias guardadas</div><div class="card-s">'+
-        (d.maisAntigo?'A mais antiga é de '+esc(dataHora(d.maisAntigo))+'.':'')+' Guarda 90 dias.</div></div></div>';
-    if(!rodadas.length){ alvo.className='vazio'; alvo.textContent='Nenhum backup encontrado.'; return; }
-    alvo.className='';
-    alvo.innerHTML='<div class="tabela-cx"><table class="tab"><thead><tr><th>Quando</th><th>Por quê</th><th>Tamanho</th><th>Registros copiados</th></tr></thead><tbody>'+
-      rodadas.map(function(r){
-        // Passando o mouse no tamanho: o de cada registro, do maior para o menor.
-        const det=r.registros.map(function(nome,i){ return {nome:nome, t:r.tamanhos[i]}; })
-          .sort(function(a,b){ return (b.t||0)-(a.t||0); }).map(function(x){ return x.nome+': '+fmtBytes(x.t); }).join('\n');
-        return '<tr><td style="white-space:nowrap">'+esc(dataHora(r.t))+'</td><td>'+esc(r.origem||'—')+'</td>'+
-          '<td style="white-space:nowrap" title="'+esc(det)+'"><b>'+esc(fmtBytes(somaTamanhos(r)))+'</b></td>'+
-          '<td><b>'+r.registros.length+'</b> <span class="sub">'+esc(r.registros.slice().sort().join(', '))+'</span></td></tr>';
-      }).join('')+'</tbody></table></div>'+
-      '<div class="rodape">Mostra as rodadas dos últimos dias (até 600 cópias).</div>';
-  }catch(e){ mostrarErro(alvo,e); }
+async function carregarBackups(forcar) {
+  const alvo = document.getElementById("bk-lista"), sit = document.getElementById("bk-situacao");
+  alvo.className = "vazio";
+  alvo.textContent = "Carregando...";
+  sit.innerHTML = "";
+  try {
+    const d = await lerBackups(forcar);
+    const rodadas = rodadasDeBackup(d.lista || []);
+    const s = situacaoDoBackup(rodadas);
+    sit.innerHTML = '<div class="cards" style="margin-bottom:12px"><div class="card ' + s.classe + '" style="cursor:default"><div class="card-n">' + esc(s.titulo) + '</div><div class="card-t">Último backup</div><div class="card-s">' + esc(s.texto) + '</div></div><div class="card" style="cursor:default"><div class="card-n">' + (d.total != null ? d.total : "—") + '</div><div class="card-t">Cópias guardadas</div><div class="card-s">' + (d.maisAntigo ? "A mais antiga é de " + esc(dataHora(d.maisAntigo)) + "." : "") + " Guarda 90 dias.</div></div></div>";
+    if (!rodadas.length) {
+      alvo.className = "vazio";
+      alvo.textContent = "Nenhum backup encontrado.";
+      return;
+    }
+    alvo.className = "";
+    alvo.innerHTML = '<div class="tabela-cx"><table class="tab"><thead><tr><th>Quando</th><th>Por quê</th><th>Tamanho</th><th>Registros copiados</th></tr></thead><tbody>' + rodadas.map(function(r) {
+      const det = r.registros.map(function(nome, i) {
+        return { nome, t: r.tamanhos[i] };
+      }).sort(function(a, b) {
+        return (b.t || 0) - (a.t || 0);
+      }).map(function(x) {
+        return x.nome + ": " + fmtBytes(x.t);
+      }).join("\n");
+      return '<tr><td style="white-space:nowrap">' + esc(dataHora(r.t)) + "</td><td>" + esc(r.origem || "—") + '</td><td style="white-space:nowrap" title="' + esc(det) + '"><b>' + esc(fmtBytes(somaTamanhos(r))) + "</b></td><td><b>" + r.registros.length + '</b> <span class="sub">' + esc(r.registros.slice().sort().join(", ")) + "</span></td></tr>";
+    }).join("") + '</tbody></table></div><div class="rodape">Mostra as rodadas dos últimos dias (até 600 cópias).</div>';
+  } catch (e) {
+    mostrarErro(alvo, e);
+  }
 }
-// O mesmo SELECT fazer_backup('manual') do manual, sem abrir o Supabase.
-// Copia todos os registros (teste e producao) e guarda 90 dias.
-async function fazerBackupAgora(){
-  if(!await confirmarSistema('Fazer um backup de todo o sistema agora?\n\nLeva poucos segundos e não mexe em nada: só guarda uma cópia.')) return;
-  const b=document.getElementById('bk-agora');
-  b.disabled=true; b.textContent='Fazendo backup...';
-  try{
-    const j=await pedir('fazer-backup',{});
-    avisoSistema('Backup feito: '+(j.resultado||'ok')+'.');
+async function fazerBackupAgora() {
+  if (!await confirmarSistema("Fazer um backup de todo o sistema agora?\n\nLeva poucos segundos e não mexe em nada: só guarda uma cópia.")) return;
+  const b = document.getElementById("bk-agora");
+  b.disabled = true;
+  b.textContent = "Fazendo backup...";
+  try {
+    const j = await pedir("fazer-backup", {});
+    avisoSistema("Backup feito: " + (j.resultado || "ok") + ".");
     carregarBackups(true);
-  }catch(e){ avisoSistema('O backup não foi feito: '+e.message); }
-  b.disabled=false; b.textContent='💾 Fazer backup agora';
+  } catch (e) {
+    avisoSistema("O backup não foi feito: " + e.message);
+  }
+  b.disabled = false;
+  b.textContent = "💾 Fazer backup agora";
 }
-
-// Backup automatico roda 2 ou 3 vezes por dia: mais de 14 horas sem nenhum
-// e sinal de que parou (como em 14/10/2026, quando parou em silencio).
-function situacaoDoBackup(rodadas){
-  if(!rodadas.length) return {classe:'alerta',titulo:'Nenhum',texto:'Não achei nenhum backup. Peça ao Claude para investigar.'};
-  const ultimo=rodadas[0];
-  const horas=(Date.now()-ultimo.t)/3600000;
-  const quando=dataHora(ultimo.t)+' ('+(ultimo.origem||'sem motivo')+', '+ultimo.registros.length+' registros)';
-  if(horas>14) return {classe:'alerta',titulo:'Há '+Math.floor(horas)+' horas',texto:'O último foi em '+quando+'. Parece que o backup automático parou. Peça ao Claude para investigar.'};
-  return {classe:'ok',titulo:'Há '+(horas<1?'menos de 1 hora':Math.floor(horas)+'h'),texto:'Em '+quando+'.'};
+function situacaoDoBackup(rodadas) {
+  if (!rodadas.length) return { classe: "alerta", titulo: "Nenhum", texto: "Não achei nenhum backup. Peça ao Claude para investigar." };
+  const ultimo = rodadas[0];
+  const horas = (Date.now() - ultimo.t) / 36e5;
+  const quando = dataHora(ultimo.t) + " (" + (ultimo.origem || "sem motivo") + ", " + ultimo.registros.length + " registros)";
+  if (horas > 14) return { classe: "alerta", titulo: "Há " + Math.floor(horas) + " horas", texto: "O último foi em " + quando + ". Parece que o backup automático parou. Peça ao Claude para investigar." };
+  return { classe: "ok", titulo: "Há " + (horas < 1 ? "menos de 1 hora" : Math.floor(horas) + "h"), texto: "Em " + quando + "." };
 }
-
-// ================= CADASTROS FEITOS POR OUTRA PESSOA =================
-// Veio do aviso amarelo da Administracao do portal (14/10/2026). A lista de
-// usuarios do sistema inteiro mora no registro do Compras de PRODUCAO, em
-// qualquer ambiente. Um cadastro a mais permite lancar despesa e recebimento
-// em outro nome, entao vale conferir quem cadastrou quem.
-const SISTEMA_USUARIOS='compras';
-const DIAS_CADASTROS=7;
-async function cadastrosDeOutros(){
-  const r=await fetch(WORKER+'?t='+Date.now(),{cache:'no-store',headers:cabecalhos(SISTEMA_USUARIOS)});
-  if(r.status===401){ sessaoExpirada(); throw new Error('O acesso venceu'); }
-  if(!r.ok) throw new Error('erro '+r.status);
-  const d=await r.json();
-  const eu=String(((lerToken()||{}).dados||{}).u||'').toLowerCase();
-  return ((d&&d.usuarios)||[]).filter(function(u){
-    if(!u||!u.criadoPor||!u.criadoEm) return false;
-    if(String(u.criadoPor).toLowerCase()===eu) return false;
-    const dias=(Date.now()-new Date(u.criadoEm).getTime())/86400000;
-    return dias>=0 && dias<=DIAS_CADASTROS;
-  }).sort(function(a,b){ return new Date(b.criadoEm)-new Date(a.criadoEm); });
+const SISTEMA_USUARIOS = "compras";
+const DIAS_CADASTROS = 7;
+async function cadastrosDeOutros() {
+  const r = await fetch(WORKER + "?t=" + Date.now(), { cache: "no-store", headers: cabecalhos(SISTEMA_USUARIOS) });
+  if (r.status === 401) {
+    sessaoExpirada();
+    throw new Error("O acesso venceu");
+  }
+  if (!r.ok) throw new Error("erro " + r.status);
+  const d = await r.json();
+  const eu = String(((lerToken() || {}).dados || {}).u || "").toLowerCase();
+  return (d && d.usuarios || []).filter(function(u) {
+    if (!u || !u.criadoPor || !u.criadoEm) return false;
+    if (String(u.criadoPor).toLowerCase() === eu) return false;
+    const dias = (Date.now() - new Date(u.criadoEm).getTime()) / 864e5;
+    return dias >= 0 && dias <= DIAS_CADASTROS;
+  }).sort(function(a, b) {
+    return new Date(b.criadoEm) - new Date(a.criadoEm);
+  });
 }
-function desenharCadastrosDeOutros(lista){
-  const alvo=document.getElementById('resumo-cadastros');
-  if(!lista.length){ alvo.innerHTML=''; return; }
-  alvo.innerHTML='<div class="caixa" style="margin-bottom:1rem;background:#fdf6e3;border:1px solid #e8d9a8">'+
-    '<h2>⚠️ Usuários cadastrados por outra pessoa · últimos '+DIAS_CADASTROS+' dias</h2>'+
-    '<p class="explica">Vale conferir se são funcionários de verdade: um cadastro a mais permite lançar despesa e recebimento em outro nome. '+
-    'Para corrigir, use <b>Gerenciar usuários</b>, no portal.</p>'+
-    '<div class="tabela-cx"><table class="tab"><thead><tr><th>Quem foi cadastrado</th><th>Login</th><th>Função</th><th>Cadastrado por</th><th>Quando</th></tr></thead><tbody>'+
-    lista.map(function(u){
-      return '<tr><td>'+esc(u.name||'—')+(u.active===false?' <span class="pill pill-cinza">inativo</span>':'')+'</td><td>'+esc(u.username||'—')+
-        '</td><td>'+esc(u.role||'—')+'</td><td><b>'+esc(u.criadoPor)+'</b></td><td style="white-space:nowrap">'+esc(dataHora(u.criadoEm))+'</td></tr>';
-    }).join('')+'</tbody></table></div></div>';
+function desenharCadastrosDeOutros(lista) {
+  const alvo = document.getElementById("resumo-cadastros");
+  if (!lista.length) {
+    alvo.innerHTML = "";
+    return;
+  }
+  alvo.innerHTML = '<div class="caixa" style="margin-bottom:1rem;background:#fdf6e3;border:1px solid #e8d9a8"><h2>⚠️ Usuários cadastrados por outra pessoa · últimos ' + DIAS_CADASTROS + ' dias</h2><p class="explica">Vale conferir se são funcionários de verdade: um cadastro a mais permite lançar despesa e recebimento em outro nome. Para corrigir, use <b>Gerenciar usuários</b>, no portal.</p><div class="tabela-cx"><table class="tab"><thead><tr><th>Quem foi cadastrado</th><th>Login</th><th>Função</th><th>Cadastrado por</th><th>Quando</th></tr></thead><tbody>' + lista.map(function(u) {
+    return "<tr><td>" + esc(u.name || "—") + (u.active === false ? ' <span class="pill pill-cinza">inativo</span>' : "") + "</td><td>" + esc(u.username || "—") + "</td><td>" + esc(u.role || "—") + "</td><td><b>" + esc(u.criadoPor) + '</b></td><td style="white-space:nowrap">' + esc(dataHora(u.criadoEm)) + "</td></tr>";
+  }).join("") + "</tbody></table></div></div>";
 }
-
-// ================= RESUMO =================
-async function carregarResumo(){
-  const alvo=document.getElementById('resumo-cards');
-  alvo.innerHTML='<div class="vazio">Carregando...</div>';
-  const cartao=function(classe,n,t,s,aba){
-    return '<div class="card '+classe+'" onclick="irPara(\''+aba+'\')"><div class="card-n">'+esc(n)+'</div><div class="card-t">'+esc(t)+'</div><div class="card-s">'+esc(s)+'</div></div>';
+async function carregarResumo() {
+  const alvo = document.getElementById("resumo-cards");
+  alvo.innerHTML = '<div class="vazio">Carregando...</div>';
+  const cartao = function(classe, n, t, s, aba) {
+    return '<div class="card ' + classe + `" onclick="irPara('` + aba + `')"><div class="card-n">` + esc(n) + '</div><div class="card-t">' + esc(t) + '</div><div class="card-s">' + esc(s) + "</div></div>";
   };
-  const partes=await Promise.all([
-    lerBackups(true).then(function(d){
-      const s=situacaoDoBackup(rodadasDeBackup(d.lista||[]));
-      return cartao(s.classe,s.titulo,'Último backup',s.texto,'backups');
-    }).catch(function(e){ return cartao('alerta','?','Último backup','Não consegui ler: '+e.message,'backups'); }),
-    lerDoCaderno({quantos:2000,grupo:'senhas',de:diaISO(7)}).then(function(j){
-      const lista=j.lista||[];
-      const barrados=lista.filter(function(x){ return x.a==='barrado por muitas tentativas'; }).length;
-      const n=j.total||lista.length;
-      return cartao(barrados?'alerta':(n>=10?'atencao':'ok'),String(n),'Senhas erradas · 7 dias',
-        barrados?barrados+' vez(es) alguém foi barrado por errar demais.':(n?'Confira se foi engano de quem trabalha aqui.':'Nenhuma.'),'senhas');
-    }).catch(function(e){ return cartao('alerta','?','Senhas erradas',e.message,'senhas'); }),
-    lerTentativas(7).then(function(d){
-      if(d.workerVelho) return cartao('atencao','?','Tentativas de invasão','Falta publicar o Worker novo no Cloudflare.','tentativas');
-      const n=d.lista.length;
-      return cartao(d.suspeitas.length?'atencao':'ok',String(n),'Tentativas de invasão · 7 dias',
-        d.suspeitas.length?d.suspeitas.length+' caso(s) de errou a senha e depois entrou: confira.':(n?'Todas barradas pelo sistema.':'Nenhuma.'),'tentativas');
-    }).catch(function(e){ return cartao('alerta','?','Tentativas de invasão',e.message,'tentativas'); }),
-    lerDoCaderno({quantos:2000,grupo:'entradas',de:diaISO(0)}).then(function(j){
-      const pessoas={}; (j.lista||[]).forEach(function(x){ pessoas[x.u||x.n]=1; });
-      return cartao('','' + (j.total||0),'Entradas hoje',Object.keys(pessoas).length+' pessoa(s) diferente(s).','entradas');
-    }).catch(function(e){ return cartao('alerta','?','Entradas hoje',e.message,'entradas'); }),
-    lerSessoes().then(function(d){
-      const n=(d.ativas||[]).filter(function(s){ return Date.now()-s.ts<10*60*1000; })
-        .reduce(function(acc,s){ acc[(s.nome||s.username||'')+'|'+(s.ambiente||'producao')]=1; return acc; },{});
-      return cartao('',String(Object.keys(n).length),'No sistema agora','Mexeram nos últimos 10 minutos.','agora');
-    }).catch(function(e){ return cartao('alerta','?','No sistema agora',e.message,'agora'); }),
-    lerDoCaderno({quantos:2000,grupo:'acessos',de:diaISO(7)}).then(function(j){
-      const baixou=(j.lista||[]).filter(function(x){ return /baixou/.test(x.a||''); }).length;
-      return cartao('',String(j.total||0),'Aberturas · 7 dias',baixou+' download(s) de contrato ou planilha.','acessos');
-    }).catch(function(e){ return cartao('alerta','?','Quem abriu o quê',e.message,'acessos'); }),
-    cadastrosDeOutros().then(function(lista){
+  const partes = await Promise.all([
+    lerBackups(true).then(function(d) {
+      const s = situacaoDoBackup(rodadasDeBackup(d.lista || []));
+      return cartao(s.classe, s.titulo, "Último backup", s.texto, "backups");
+    }).catch(function(e) {
+      return cartao("alerta", "?", "Último backup", "Não consegui ler: " + e.message, "backups");
+    }),
+    lerDoCaderno({ quantos: 2e3, grupo: "senhas", de: diaISO(7) }).then(function(j) {
+      const lista = j.lista || [];
+      const barrados = lista.filter(function(x) {
+        return x.a === "barrado por muitas tentativas";
+      }).length;
+      const n = j.total || lista.length;
+      return cartao(
+        barrados ? "alerta" : n >= 10 ? "atencao" : "ok",
+        String(n),
+        "Senhas erradas · 7 dias",
+        barrados ? barrados + " vez(es) alguém foi barrado por errar demais." : n ? "Confira se foi engano de quem trabalha aqui." : "Nenhuma.",
+        "senhas"
+      );
+    }).catch(function(e) {
+      return cartao("alerta", "?", "Senhas erradas", e.message, "senhas");
+    }),
+    lerTentativas(7).then(function(d) {
+      if (d.workerVelho) return cartao("atencao", "?", "Tentativas de invasão", "Falta publicar o Worker novo no Cloudflare.", "tentativas");
+      const n = d.lista.length;
+      return cartao(
+        d.suspeitas.length ? "atencao" : "ok",
+        String(n),
+        "Tentativas de invasão · 7 dias",
+        d.suspeitas.length ? d.suspeitas.length + " caso(s) de errou a senha e depois entrou: confira." : n ? "Todas barradas pelo sistema." : "Nenhuma.",
+        "tentativas"
+      );
+    }).catch(function(e) {
+      return cartao("alerta", "?", "Tentativas de invasão", e.message, "tentativas");
+    }),
+    lerDoCaderno({ quantos: 2e3, grupo: "entradas", de: diaISO(0) }).then(function(j) {
+      const pessoas = {};
+      (j.lista || []).forEach(function(x) {
+        pessoas[x.u || x.n] = 1;
+      });
+      return cartao("", "" + (j.total || 0), "Entradas hoje", Object.keys(pessoas).length + " pessoa(s) diferente(s).", "entradas");
+    }).catch(function(e) {
+      return cartao("alerta", "?", "Entradas hoje", e.message, "entradas");
+    }),
+    lerSessoes().then(function(d) {
+      const n = (d.ativas || []).filter(function(s) {
+        return Date.now() - s.ts < 10 * 60 * 1e3;
+      }).reduce(function(acc, s) {
+        acc[(s.nome || s.username || "") + "|" + (s.ambiente || "producao")] = 1;
+        return acc;
+      }, {});
+      return cartao("", String(Object.keys(n).length), "No sistema agora", "Mexeram nos últimos 10 minutos.", "agora");
+    }).catch(function(e) {
+      return cartao("alerta", "?", "No sistema agora", e.message, "agora");
+    }),
+    lerDoCaderno({ quantos: 2e3, grupo: "acessos", de: diaISO(7) }).then(function(j) {
+      const baixou = (j.lista || []).filter(function(x) {
+        return /baixou/.test(x.a || "");
+      }).length;
+      return cartao("", String(j.total || 0), "Aberturas · 7 dias", baixou + " download(s) de contrato ou planilha.", "acessos");
+    }).catch(function(e) {
+      return cartao("alerta", "?", "Quem abriu o quê", e.message, "acessos");
+    }),
+    cadastrosDeOutros().then(function(lista) {
       desenharCadastrosDeOutros(lista);
-      const quem={}; lista.forEach(function(u){ quem[u.criadoPor]=(quem[u.criadoPor]||0)+1; });
-      const porQuem=Object.keys(quem).map(function(k){ return k+' ('+quem[k]+')'; }).join(', ');
-      return cartao(lista.length?'atencao':'ok',String(lista.length),'Cadastros por outra pessoa · 7 dias',
-        lista.length?'Por '+porQuem+'. Veja a lista abaixo.':'Nenhum.','resumo');
-    }).catch(function(e){ return cartao('alerta','?','Cadastros por outra pessoa',e.message,'resumo'); })
+      const quem = {};
+      lista.forEach(function(u) {
+        quem[u.criadoPor] = (quem[u.criadoPor] || 0) + 1;
+      });
+      const porQuem = Object.keys(quem).map(function(k) {
+        return k + " (" + quem[k] + ")";
+      }).join(", ");
+      return cartao(
+        lista.length ? "atencao" : "ok",
+        String(lista.length),
+        "Cadastros por outra pessoa · 7 dias",
+        lista.length ? "Por " + porQuem + ". Veja a lista abaixo." : "Nenhum.",
+        "resumo"
+      );
+    }).catch(function(e) {
+      return cartao("alerta", "?", "Cadastros por outra pessoa", e.message, "resumo");
+    })
   ]);
-  alvo.innerHTML=partes.join('');
+  alvo.innerHTML = partes.join("");
 }
-
-// ================= VISTORIA =================
-// A mesma conferencia da rotina semanal (vistoria-semanal-seguranca), feita
-// pelo navegador. NUNCA manda cracha: o ponto e ver o que sai sem login.
-// Os textos procurados sao montados em pedacos para esta propria pagina, que
-// tambem e publica, nao acusar a si mesma.
-const VIS_ORG='org-demo';
-const VIS_REPOS=['portal','gestaodecompras','financeiro','obra','fabrica','crm','acompanhamento','estoque','teste'];
-const VIS_COM_CRACHA=['compras','financeiro','fabrica','obra','crm','cadastros','acompanhamento','estoque','compras_teste','financeiro_teste',
-  'fabrica_teste','obra_teste','crm_teste','cadastros_teste','acompanhamento_teste','estoque_teste','sessions','lembretes','lembretes_teste'];
-const VIS_RECUSADOS=['senhas','senhas_teste','login_bloqueio','acessos','crm_teste&select=data','CRM','cadastro_teste','nome_inventado'];
-// As acoes do Worker (fora o login). Acao nova no Worker: acrescentar aqui.
-const VIS_ACOES=['definir-senha','anotar-acesso','ler-acessos','ler-backups','fazer-backup','auditoria-abrir','sessao-entrar','sessao-sinal','sessao-sair',
-  'sessao-outras','sessao-lista','sessao-derrubar','assinar-envio','abrir-anexo','proteger-anexos','varrer-anexos','excluir-anexo',
-  'obras-do-acompanhamento','medicao-para-fabrica','croquis-links','ver-como','obras-do-estoque','perfis-links'];
-// Ja conhecidos e aceitos: exemplos de campo, CNPJ e e-mail das proprias empresas.
-const VIS_ACEITOS=['69 99999-9999','69999999999','000.000.000-00','00.000.000/0000-00','00.000.000/0001-00','11.111.111/0001-11',
-  'contato@esquadriasmodelo.com.br','cliente@email.com','vendas@fornecedor.com.br'];
-// Arquivos que ja existem de proposito e nao sao alerta.
-// croquis-lista.json = so o nome dos desenhos do SmartCEM (as imagens ficam no Cloudinary privado).
-// perfis-lista.json = so os codigos dos perfis e componentes do Estoque (16.120, conferido 05/11/2026;
-// as figuras ficam no Cloudinary privado).
-const VIS_ARQUIVOS_OK=['teste/criar-fabrica-teste.sql','teste/dar-id-aos-registros-compras.sql','portal/versao.json','teste/versao.json',
-  'teste/croquis-lista.json','acompanhamento/croquis-lista.json','teste/perfis-lista.json','estoque/perfis-lista.json'];
-const VIS_TIPOS_PERIGOSOS=/\.(sql|csv|xlsx|xls|pdf|txt|json|env)$/i;
-function visPadroes(){
-  const segredos=['sb_'+'secret_','sk_'+'live','eyJhbGci'+'Oi','-----'+'BEGIN','api_'+'secret'];
-  const constantes=['SUPA_SECRET','TOKEN_SECRET','SENHA_PIMENTA','ADMIN_TOTP','ADMIN_1','ADMIN_2','CHAVE_COFRE'];
+const VIS_ORG = "org-demo";
+const VIS_REPOS = ["portal", "gestaodecompras", "financeiro", "obra", "fabrica", "crm", "acompanhamento", "estoque", "teste"];
+const VIS_COM_CRACHA = [
+  "compras",
+  "financeiro",
+  "fabrica",
+  "obra",
+  "crm",
+  "cadastros",
+  "acompanhamento",
+  "estoque",
+  "compras_teste",
+  "financeiro_teste",
+  "fabrica_teste",
+  "obra_teste",
+  "crm_teste",
+  "cadastros_teste",
+  "acompanhamento_teste",
+  "estoque_teste",
+  "sessions",
+  "lembretes",
+  "lembretes_teste"
+];
+const VIS_RECUSADOS = ["senhas", "senhas_teste", "login_bloqueio", "acessos", "crm_teste&select=data", "CRM", "cadastro_teste", "nome_inventado"];
+const VIS_ACOES = [
+  "definir-senha",
+  "anotar-acesso",
+  "ler-acessos",
+  "ler-backups",
+  "fazer-backup",
+  "auditoria-abrir",
+  "sessao-entrar",
+  "sessao-sinal",
+  "sessao-sair",
+  "sessao-outras",
+  "sessao-lista",
+  "sessao-derrubar",
+  "assinar-envio",
+  "abrir-anexo",
+  "proteger-anexos",
+  "varrer-anexos",
+  "excluir-anexo",
+  "obras-do-acompanhamento",
+  "medicao-para-fabrica",
+  "croquis-links",
+  "ver-como",
+  "obras-do-estoque",
+  "perfis-links"
+];
+const VIS_ACEITOS = [
+  "69 99999-9999",
+  "69999999999",
+  "000.000.000-00",
+  "00.000.000/0000-00",
+  "00.000.000/0001-00",
+  "11.111.111/0001-11",
+  "contato@esquadriasmodelo.com.br",
+  "cliente@email.com",
+  "vendas@fornecedor.com.br"
+];
+const VIS_ARQUIVOS_OK = [
+  "teste/criar-fabrica-teste.sql",
+  "teste/dar-id-aos-registros-compras.sql",
+  "portal/versao.json",
+  "teste/versao.json",
+  "teste/croquis-lista.json",
+  "acompanhamento/croquis-lista.json",
+  "teste/perfis-lista.json",
+  "estoque/perfis-lista.json"
+];
+const VIS_TIPOS_PERIGOSOS = /\.(sql|csv|xlsx|xls|pdf|txt|json|env)$/i;
+function visPadroes() {
+  const segredos = ["sb_secret_", "sk_live", "eyJhbGciOi", "-----BEGIN", "api_secret"];
+  const constantes = ["SUPA_SECRET", "TOKEN_SECRET", "SENHA_PIMENTA", "ADMIN_TOTP", "ADMIN_1", "ADMIN_2", "CHAVE_COFRE"];
   return [
-    {tipo:'CPF',re:new RegExp('[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}','g')},
-    {tipo:'CNPJ',re:new RegExp('[0-9]{2}\\.[0-9]{3}\\.[0-9]{3}/[0-9]{4}-[0-9]{2}','g')},
-    {tipo:'Celular',re:new RegExp('\\(?[0-9]{2}\\)?[ .-]?9[0-9]{4}[ .-]?[0-9]{4}','g')},
-    {tipo:'E-mail',re:new RegExp('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}','g')},
-    {tipo:'Sinal de senha ou chave',re:new RegExp(segredos.map(function(s){ return s.replace(/[.*+?^${}()|[\]\\-]/g,'\\$&'); }).join('|'),'g')},
-    {tipo:'Senha escrita no código',re:new RegExp('('+constantes.join('|')+')\\s*[:=]\\s*["\'`][^"\'`]','g')}
+    { tipo: "CPF", re: new RegExp("[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}", "g") },
+    { tipo: "CNPJ", re: new RegExp("[0-9]{2}\\.[0-9]{3}\\.[0-9]{3}/[0-9]{4}-[0-9]{2}", "g") },
+    { tipo: "Celular", re: new RegExp("\\(?[0-9]{2}\\)?[ .-]?9[0-9]{4}[ .-]?[0-9]{4}", "g") },
+    { tipo: "E-mail", re: new RegExp("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "g") },
+    { tipo: "Sinal de senha ou chave", re: new RegExp(segredos.map(function(s) {
+      return s.replace(/[.*+?^${}()|[\]\\-]/g, "\\$&");
+    }).join("|"), "g") },
+    { tipo: "Senha escrita no código", re: new RegExp("(" + constantes.join("|") + ")\\s*[:=]\\s*[\"'`][^\"'`]", "g") }
   ];
 }
-// Nunca mostra o dado inteiro: troca os digitos por # e esconde o meio do e-mail.
-function visMascara(tipo, s){
-  if(tipo==='E-mail'){ const p=s.split('@'); return p[0].slice(0,2)+'***@'+p[1]; }
-  if(tipo==='Sinal de senha ou chave'||tipo==='Senha escrita no código') return s.slice(0,12)+'…';
-  return s.replace(/[0-9]/g,'#');
+function visMascara(tipo, s) {
+  if (tipo === "E-mail") {
+    const p = s.split("@");
+    return p[0].slice(0, 2) + "***@" + p[1];
+  }
+  if (tipo === "Sinal de senha ou chave" || tipo === "Senha escrita no código") return s.slice(0, 12) + "…";
+  return s.replace(/[0-9]/g, "#");
 }
-async function visStatus(url, opcoes){
-  try{ const r=await fetch(url,Object.assign({cache:'no-store'},opcoes||{})); return r.status; }
-  catch(e){ return 0; }
+async function visStatus(url, opcoes) {
+  try {
+    const r = await fetch(url, Object.assign({ cache: "no-store" }, opcoes || {}));
+    return r.status;
+  } catch (e) {
+    return 0;
+  }
 }
-function visAleatorio(){ return Date.now()+''+Math.floor(Math.random()*1e6); }
-
-async function rodarVistoria(){
-  const btn=document.getElementById('vis-btn'), alvo=document.getElementById('vis-resultado');
-  btn.disabled=true; btn.textContent='Vistoriando...';
-  const linhas=[], alertas=[];
-  const anota=function(passo,oque,esperado,deu,ok,naoTestou){
-    linhas.push({passo:passo,oque:oque,esperado:esperado,deu:deu,ok:ok,naoTestou:!!naoTestou});
+function visAleatorio() {
+  return Date.now() + "" + Math.floor(Math.random() * 1e6);
+}
+async function rodarVistoria() {
+  const btn = document.getElementById("vis-btn"), alvo = document.getElementById("vis-resultado");
+  btn.disabled = true;
+  btn.textContent = "Vistoriando...";
+  const linhas = [], alertas = [];
+  const anota = function(passo, oque, esperado, deu, ok, naoTestou) {
+    linhas.push({ passo, oque, esperado, deu, ok, naoTestou: !!naoTestou });
   };
-  const progresso=function(t){ alvo.innerHTML='<div class="vazio">'+esc(t)+'</div>'; };
-  try{
-    // ---- PASSO 1: o Worker, sem login ----
-    progresso('Conferindo o Worker sem login...');
-    const semCracha=async function(lista, esperado, metodo, corpo, acao){
-      const res=await Promise.all(lista.map(function(s){
-        const h={'X-Sistema':acao?'crm_teste':s};
-        if(acao) h['X-Action']=s;
-        if(corpo) h['Content-Type']='application/json';
-        return visStatus(WORKER+'?t='+visAleatorio(),{method:metodo||'GET',headers:h,body:corpo||undefined})
-          .then(function(st){ return {s:s,st:st}; });
+  const progresso = function(t) {
+    alvo.innerHTML = '<div class="vazio">' + esc(t) + "</div>";
+  };
+  try {
+    progresso("Conferindo o Worker sem login...");
+    const semCracha = async function(lista, esperado, metodo, corpo, acao) {
+      const res = await Promise.all(lista.map(function(s) {
+        const h = { "X-Sistema": acao ? "crm_teste" : s };
+        if (acao) h["X-Action"] = s;
+        if (corpo) h["Content-Type"] = "application/json";
+        return visStatus(WORKER + "?t=" + visAleatorio(), { method: metodo || "GET", headers: h, body: corpo || void 0 }).then(function(st) {
+          return { s, st };
+        });
       }));
       return res;
     };
-    const blocos=[
-      {oque:'Ler os registros sem crachá ('+VIS_COM_CRACHA.length+')',esperado:'401',lista:VIS_COM_CRACHA,esp:401},
-      {oque:'Ler registros internos e nomes estranhos ('+VIS_RECUSADOS.length+')',esperado:'400',lista:VIS_RECUSADOS,esp:400},
-      {oque:'Gravar por cima sem crachá (crm_teste, crm, cadastros)',esperado:'401',lista:['crm_teste','crm','cadastros'],esp:401,metodo:'PATCH',corpo:'{"data":{}}'},
-      {oque:'Ações do Worker sem crachá ('+VIS_ACOES.length+')',esperado:'401',lista:VIS_ACOES,esp:401,metodo:'POST',corpo:'{}',acao:true}
+    const blocos = [
+      { oque: "Ler os registros sem crachá (" + VIS_COM_CRACHA.length + ")", esperado: "401", lista: VIS_COM_CRACHA, esp: 401 },
+      { oque: "Ler registros internos e nomes estranhos (" + VIS_RECUSADOS.length + ")", esperado: "400", lista: VIS_RECUSADOS, esp: 400 },
+      { oque: "Gravar por cima sem crachá (crm_teste, crm, cadastros)", esperado: "401", lista: ["crm_teste", "crm", "cadastros"], esp: 401, metodo: "PATCH", corpo: '{"data":{}}' },
+      { oque: "Ações do Worker sem crachá (" + VIS_ACOES.length + ")", esperado: "401", lista: VIS_ACOES, esp: 401, metodo: "POST", corpo: "{}", acao: true }
     ];
-    for(const b of blocos){
-      const res=await semCracha(b.lista,b.esp,b.metodo,b.corpo,b.acao);
-      const semResposta=res.filter(function(x){ return x.st===0; });
-      const errados=res.filter(function(x){ return x.st!==0 && x.st!==b.esp; });
-      const vazou=res.filter(function(x){ return x.st>=200 && x.st<300; });
-      if(vazou.length) alertas.push({grave:true,titulo:'O Worker respondeu sem login: '+vazou.map(function(x){ return x.s; }).join(', '),
-        porque:'Pode haver dado saindo para quem não entrou no sistema.',fazer:'Peça ao Claude para investigar o Worker agora.'});
-      else if(errados.length) alertas.push({titulo:'Resposta diferente do esperado: '+errados.map(function(x){ return x.s+' → '+x.st; }).join(', '),
-        porque:'Não é vazamento, mas o Worker não está respondendo como deveria.',fazer:'Peça ao Claude para conferir.'});
-      anota(1,b.oque,b.esperado,
-        semResposta.length===res.length?'não consegui testar':
-          (errados.length?errados.map(function(x){ return x.s+' → '+x.st; }).join(', '):b.esperado+' em todos'+(semResposta.length?' (sem resposta: '+semResposta.length+')':'')),
-        !errados.length, semResposta.length===res.length);
+    for (const b of blocos) {
+      const res = await semCracha(b.lista, b.esp, b.metodo, b.corpo, b.acao);
+      const semResposta = res.filter(function(x) {
+        return x.st === 0;
+      });
+      const errados = res.filter(function(x) {
+        return x.st !== 0 && x.st !== b.esp;
+      });
+      const vazou = res.filter(function(x) {
+        return x.st >= 200 && x.st < 300;
+      });
+      if (vazou.length) alertas.push({
+        grave: true,
+        titulo: "O Worker respondeu sem login: " + vazou.map(function(x) {
+          return x.s;
+        }).join(", "),
+        porque: "Pode haver dado saindo para quem não entrou no sistema.",
+        fazer: "Peça ao Claude para investigar o Worker agora."
+      });
+      else if (errados.length) alertas.push({
+        titulo: "Resposta diferente do esperado: " + errados.map(function(x) {
+          return x.s + " → " + x.st;
+        }).join(", "),
+        porque: "Não é vazamento, mas o Worker não está respondendo como deveria.",
+        fazer: "Peça ao Claude para conferir."
+      });
+      anota(
+        1,
+        b.oque,
+        b.esperado,
+        semResposta.length === res.length ? "não consegui testar" : errados.length ? errados.map(function(x) {
+          return x.s + " → " + x.st;
+        }).join(", ") : b.esperado + " em todos" + (semResposta.length ? " (sem resposta: " + semResposta.length + ")" : ""),
+        !errados.length,
+        semResposta.length === res.length
+      );
     }
-    const stAnexo=await visStatus(WORKER+'/anexo/qualquer.pdf?t=falso');
-    if(stAnexo>=200&&stAnexo<300) alertas.push({grave:true,titulo:'Um anexo abriu com bilhete falso',porque:'Arquivos de clientes podem estar abrindo sem login.',fazer:'Peça ao Claude para investigar os anexos.'});
-    anota(1,'Abrir anexo com bilhete falso','403',stAnexo?String(stAnexo):'não consegui testar',stAnexo===403||stAnexo===0,stAnexo===0);
-    anota(1,'Pedido vindo de site estranho','só o site do sistema','só a rotina semanal testa (o navegador não deixa fingir outro site)',true,true);
-
-    // ---- PASSO 2: os repositorios publicos ----
-    const P=visPadroes();
-    const conteudos={};
-    for(const repo of VIS_REPOS){
-      progresso('Olhando o repositório '+repo+'...');
-      let arquivos=null;
-      try{
-        const r=await fetch('https://api.github.com/repos/'+VIS_ORG+'/'+repo+'/git/trees/main?recursive=1',{cache:'no-store'});
-        if(r.ok){ const j=await r.json(); arquivos=(j.tree||[]).filter(function(x){ return x.type==='blob'; }).map(function(x){ return x.path; }); }
-      }catch(e){}
-      if(!arquivos){ anota(2,repo+': arquivos publicados','sem arquivo de dados','não consegui testar',true,true); continue; }
-      const novos=arquivos.filter(function(a){ return VIS_TIPOS_PERIGOSOS.test(a) && VIS_ARQUIVOS_OK.indexOf(repo+'/'+a)<0; });
-      if(novos.length) alertas.push({grave:true,titulo:'Arquivo novo de dados em '+repo+': '+novos.join(', '),
-        porque:'Pode ser uma exportação ou planilha com dado de cliente, aberta para qualquer pessoa na internet.',fazer:'Peça ao Claude para investigar o arquivo e tirá-lo do repositório.'});
-      anota(2,repo+': arquivos publicados ('+arquivos.length+')','nenhum arquivo de dados novo',novos.length?novos.join(', '):'só os esperados',!novos.length);
-
-      const achados=[];
-      for(const arq of arquivos){
-        if(!/\.(html|md|json|sql|txt|js|csv)$/i.test(arq)) continue;
-        let texto='';
-        try{
-          const r=await fetch('https://raw.githubusercontent.com/'+VIS_ORG+'/'+repo+'/main/'+arq+'?t='+visAleatorio(),{cache:'no-store'});
-          if(!r.ok) continue;
-          texto=await r.text();
-        }catch(e){ continue; }
-        conteudos[repo+'/'+arq]=texto;
-        const linhasArq=texto.split('\n');
-        linhasArq.forEach(function(l,i){
-          P.forEach(function(p){
-            p.re.lastIndex=0;
+    const stAnexo = await visStatus(WORKER + "/anexo/qualquer.pdf?t=falso");
+    if (stAnexo >= 200 && stAnexo < 300) alertas.push({ grave: true, titulo: "Um anexo abriu com bilhete falso", porque: "Arquivos de clientes podem estar abrindo sem login.", fazer: "Peça ao Claude para investigar os anexos." });
+    anota(1, "Abrir anexo com bilhete falso", "403", stAnexo ? String(stAnexo) : "não consegui testar", stAnexo === 403 || stAnexo === 0, stAnexo === 0);
+    anota(1, "Pedido vindo de site estranho", "só o site do sistema", "só a rotina semanal testa (o navegador não deixa fingir outro site)", true, true);
+    const P = visPadroes();
+    const conteudos = {};
+    for (const repo of VIS_REPOS) {
+      progresso("Olhando o repositório " + repo + "...");
+      let arquivos = null;
+      try {
+        const r = await fetch("https://api.github.com/repos/" + VIS_ORG + "/" + repo + "/git/trees/main?recursive=1", { cache: "no-store" });
+        if (r.ok) {
+          const j = await r.json();
+          arquivos = (j.tree || []).filter(function(x) {
+            return x.type === "blob";
+          }).map(function(x) {
+            return x.path;
+          });
+        }
+      } catch (e) {
+      }
+      if (!arquivos) {
+        anota(2, repo + ": arquivos publicados", "sem arquivo de dados", "não consegui testar", true, true);
+        continue;
+      }
+      const novos = arquivos.filter(function(a) {
+        return VIS_TIPOS_PERIGOSOS.test(a) && VIS_ARQUIVOS_OK.indexOf(repo + "/" + a) < 0;
+      });
+      if (novos.length) alertas.push({
+        grave: true,
+        titulo: "Arquivo novo de dados em " + repo + ": " + novos.join(", "),
+        porque: "Pode ser uma exportação ou planilha com dado de cliente, aberta para qualquer pessoa na internet.",
+        fazer: "Peça ao Claude para investigar o arquivo e tirá-lo do repositório."
+      });
+      anota(2, repo + ": arquivos publicados (" + arquivos.length + ")", "nenhum arquivo de dados novo", novos.length ? novos.join(", ") : "só os esperados", !novos.length);
+      const achados = [];
+      for (const arq of arquivos) {
+        if (!/\.(html|md|json|sql|txt|js|csv)$/i.test(arq)) continue;
+        let texto = "";
+        try {
+          const r = await fetch("https://raw.githubusercontent.com/" + VIS_ORG + "/" + repo + "/main/" + arq + "?t=" + visAleatorio(), { cache: "no-store" });
+          if (!r.ok) continue;
+          texto = await r.text();
+        } catch (e) {
+          continue;
+        }
+        conteudos[repo + "/" + arq] = texto;
+        const linhasArq = texto.split("\n");
+        linhasArq.forEach(function(l, i) {
+          P.forEach(function(p) {
+            p.re.lastIndex = 0;
             let m;
-            while((m=p.re.exec(l))){
-              if(VIS_ACEITOS.indexOf(m[0].trim())>=0) continue;
-              achados.push({tipo:p.tipo,onde:arq+', linha '+(i+1),dado:visMascara(p.tipo,m[0].trim())});
+            while (m = p.re.exec(l)) {
+              if (VIS_ACEITOS.indexOf(m[0].trim()) >= 0) continue;
+              achados.push({ tipo: p.tipo, onde: arq + ", linha " + (i + 1), dado: visMascara(p.tipo, m[0].trim()) });
             }
           });
         });
       }
-      achados.forEach(function(a){
-        alertas.push({grave:/senha/i.test(a.tipo),titulo:a.tipo+' em '+repo+' ('+a.onde+'): '+a.dado,
-          porque:'O repositório é público: qualquer pessoa na internet consegue ler.',fazer:'Peça ao Claude para investigar e tirar o dado do repositório.'});
+      achados.forEach(function(a) {
+        alertas.push({
+          grave: /senha/i.test(a.tipo),
+          titulo: a.tipo + " em " + repo + " (" + a.onde + "): " + a.dado,
+          porque: "O repositório é público: qualquer pessoa na internet consegue ler.",
+          fazer: "Peça ao Claude para investigar e tirar o dado do repositório."
+        });
       });
-      anota(2,repo+': CPF, CNPJ, celular, e-mail e senhas','só os conhecidos',achados.length?achados.length+' achado(s)':'só os conhecidos',!achados.length);
+      anota(2, repo + ": CPF, CNPJ, celular, e-mail e senhas", "só os conhecidos", achados.length ? achados.length + " achado(s)" : "só os conhecidos", !achados.length);
     }
-
-    // ---- PASSO 3: a copia que fica no navegador ----
-    progresso('Conferindo a limpeza ao sair...');
-    const telas=['portal/index.html','gestaodecompras/index.html','financeiro/index.html','fabrica/index.html','obra/index.html','crm/index.html','acompanhamento/index.html','estoque/index.html',
-      'portal/auditoria.html',
-      'teste/index.html','teste/compras.html','teste/financeiro.html','teste/fabrica.html','teste/obra.html','teste/crm.html','teste/acompanhamento.html','teste/estoque.html','teste/auditoria.html'];
-    telas.forEach(function(t){
-      const c=conteudos[t];
-      if(c===undefined){ anota(3,t,'apaga ao sair','não consegui testar',true,true); return; }
-      const i=c.indexOf('const DADOS_LOCAIS');
-      const lista=i>=0?c.slice(i,i+400):'';
-      const ok=i>=0 && lista.indexOf("'dalum-crm'")>=0 && lista.indexOf("'dalum-crm-para-obra'")>=0 && c.indexOf('apagarDadosLocais()')>=0;
-      if(!ok) alertas.push({titulo:t+' pode não apagar os dados do computador ao sair',
-        porque:'Quem usar o mesmo computador depois pode encontrar dados de clientes.',fazer:'Peça ao Claude para conferir a lista DADOS_LOCAIS desse arquivo.'});
-      anota(3,t,'apaga ao sair',ok?'apaga':'faltando',ok);
+    progresso("Conferindo a limpeza ao sair...");
+    const telas = [
+      "portal/index.html",
+      "gestaodecompras/index.html",
+      "financeiro/index.html",
+      "fabrica/index.html",
+      "obra/index.html",
+      "crm/index.html",
+      "acompanhamento/index.html",
+      "estoque/index.html",
+      "portal/auditoria.html",
+      "teste/index.html",
+      "teste/compras.html",
+      "teste/financeiro.html",
+      "teste/fabrica.html",
+      "teste/obra.html",
+      "teste/crm.html",
+      "teste/acompanhamento.html",
+      "teste/estoque.html",
+      "teste/auditoria.html"
+    ];
+    telas.forEach(function(t) {
+      const c = conteudos[t];
+      if (c === void 0) {
+        anota(3, t, "apaga ao sair", "não consegui testar", true, true);
+        return;
+      }
+      const i = c.indexOf("const DADOS_LOCAIS");
+      const lista = i >= 0 ? c.slice(i, i + 400) : "";
+      const ok = i >= 0 && lista.indexOf("'art-crm'") >= 0 && lista.indexOf("'art-crm-para-obra'") >= 0 && c.indexOf("apagarDadosLocais()") >= 0;
+      if (!ok) alertas.push({
+        titulo: t + " pode não apagar os dados do computador ao sair",
+        porque: "Quem usar o mesmo computador depois pode encontrar dados de clientes.",
+        fazer: "Peça ao Claude para conferir a lista DADOS_LOCAIS desse arquivo."
+      });
+      anota(3, t, "apaga ao sair", ok ? "apaga" : "faltando", ok);
     });
-  }catch(e){
-    alertas.push({titulo:'A vistoria parou no meio: '+e.message,porque:'Parte das conferências não foi feita.',fazer:'Tente de novo; se repetir, avise o Claude.'});
+  } catch (e) {
+    alertas.push({ titulo: "A vistoria parou no meio: " + e.message, porque: "Parte das conferências não foi feita.", fazer: "Tente de novo; se repetir, avise o Claude." });
   }
-  btn.disabled=false; btn.textContent='Fazer a vistoria agora';
-  desenharVistoria(alertas,linhas);
+  btn.disabled = false;
+  btn.textContent = "Fazer a vistoria agora";
+  desenharVistoria(alertas, linhas);
 }
-function desenharVistoria(alertas, linhas){
-  const alvo=document.getElementById('vis-resultado');
-  const n=alertas.length;
-  const faixa=n
-    ?'<div style="background:var(--red);color:#fff;border-radius:10px;padding:16px;text-align:center;margin-bottom:12px"><div style="font-size:20px;font-weight:800">ATENÇÃO: '+n+' ponto(s) para olhar</div></div>'
-    :'<div style="background:var(--green);color:#fff;border-radius:10px;padding:16px;text-align:center;margin-bottom:12px"><div style="font-size:20px;font-weight:800">Tudo certo</div></div>';
-  const lista=alertas.map(function(a){
-    return '<div class="erro" style="margin-bottom:8px;line-height:1.5"><b>'+(a.grave?'GRAVE · ':'')+esc(a.titulo)+'</b><br>'+
-      'Por que importa: '+esc(a.porque)+'<br>O que fazer: '+esc(a.fazer)+'</div>';
-  }).join('');
-  const nomesPasso={1:'Worker sem login',2:'Repositórios públicos',3:'Limpeza ao sair'};
-  const tabela='<div class="tabela-cx" style="margin-top:12px"><table class="tab"><thead><tr><th>Passo</th><th>O que foi testado</th><th>Esperado</th><th>O que deu</th><th></th></tr></thead><tbody>'+
-    linhas.map(function(l){
-      const marca=l.naoTestou?'<span class="pill pill-cinza">não testado</span>':(l.ok?'<span style="color:var(--green);font-weight:700">✓</span>':'<span style="color:var(--red);font-weight:700">✗</span>');
-      return '<tr><td>'+esc(nomesPasso[l.passo])+'</td><td>'+esc(l.oque)+'</td><td>'+esc(l.esperado)+'</td><td>'+esc(l.deu)+'</td><td>'+marca+'</td></tr>';
-    }).join('')+'</tbody></table></div>';
-  alvo.innerHTML=faixa+lista+tabela+
-    '<div class="rodape">Vistoria feita em '+esc(dataHora(Date.now()))+'. Esta vistoria só olhou o sistema. Nada foi alterado.</div>';
+function desenharVistoria(alertas, linhas) {
+  const alvo = document.getElementById("vis-resultado");
+  const n = alertas.length;
+  const faixa = n ? '<div style="background:var(--red);color:#fff;border-radius:10px;padding:16px;text-align:center;margin-bottom:12px"><div style="font-size:20px;font-weight:800">ATENÇÃO: ' + n + " ponto(s) para olhar</div></div>" : '<div style="background:var(--green);color:#fff;border-radius:10px;padding:16px;text-align:center;margin-bottom:12px"><div style="font-size:20px;font-weight:800">Tudo certo</div></div>';
+  const lista = alertas.map(function(a) {
+    return '<div class="erro" style="margin-bottom:8px;line-height:1.5"><b>' + (a.grave ? "GRAVE · " : "") + esc(a.titulo) + "</b><br>Por que importa: " + esc(a.porque) + "<br>O que fazer: " + esc(a.fazer) + "</div>";
+  }).join("");
+  const nomesPasso = { 1: "Worker sem login", 2: "Repositórios públicos", 3: "Limpeza ao sair" };
+  const tabela = '<div class="tabela-cx" style="margin-top:12px"><table class="tab"><thead><tr><th>Passo</th><th>O que foi testado</th><th>Esperado</th><th>O que deu</th><th></th></tr></thead><tbody>' + linhas.map(function(l) {
+    const marca = l.naoTestou ? '<span class="pill pill-cinza">não testado</span>' : l.ok ? '<span style="color:var(--green);font-weight:700">✓</span>' : '<span style="color:var(--red);font-weight:700">✗</span>';
+    return "<tr><td>" + esc(nomesPasso[l.passo]) + "</td><td>" + esc(l.oque) + "</td><td>" + esc(l.esperado) + "</td><td>" + esc(l.deu) + "</td><td>" + marca + "</td></tr>";
+  }).join("") + "</tbody></table></div>";
+  alvo.innerHTML = faixa + lista + tabela + '<div class="rodape">Vistoria feita em ' + esc(dataHora(Date.now())) + ". Esta vistoria só olhou o sistema. Nada foi alterado.</div>";
 }
-
-// ================= VARRER OS ANEXOS =================
-// Veio do botao "Proteger anexos antigos" do portal (passo 4). A conta de
-// arquivos e UMA so para teste e producao, entao isto vale para os dois.
-// Cada rodada tranca um lote; repete enquanto houver arquivo aberto.
-async function varrerAnexos(){
-  if(!await confirmarSistema('Trancar todo anexo que ainda abre por link, inclusive os excluídos das fichas?\n\nNada é apagado. Vale para o teste e para a produção.')) return;
-  const st=document.getElementById('varrer-status'), b=document.getElementById('varrer-btn');
-  b.disabled=true;
-  let rodada=0, prot=0, falhas=[], j;
-  try{
-    do{
+async function varrerAnexos() {
+  if (!await confirmarSistema("Trancar todo anexo que ainda abre por link, inclusive os excluídos das fichas?\n\nNada é apagado. Vale para o teste e para a produção.")) return;
+  const st = document.getElementById("varrer-status"), b = document.getElementById("varrer-btn");
+  b.disabled = true;
+  let rodada = 0, prot = 0, falhas = [], j;
+  try {
+    do {
       rodada++;
-      st.textContent='Varrendo... rodada '+rodada+' ('+prot+' trancados até agora)';
-      j=await pedir('varrer-anexos',{});
-      prot+=j.protegidos||0; falhas=j.falhas||[];
-    }while(j.restam && j.protegidos>0 && rodada<200);
-    st.textContent='Varredura terminada: '+prot+' arquivo(s) trancado(s) agora.'+
-      (falhas.length?'\n\n'+falhas.length+' não deu para trancar (continuam como estavam). Mande uma foto disto ao Claude:\n'+
-        falhas.slice(0,5).map(function(f){ return '• '+f.id+' ('+(f.status||'')+')'; }).join('\n')
-        :'\n\nNenhum arquivo aberto na conta.');
-  }catch(e){
-    st.textContent='Parou: '+e.message+'\n\nO que já foi trancado continua trancado. Pode tentar de novo.';
+      st.textContent = "Varrendo... rodada " + rodada + " (" + prot + " trancados até agora)";
+      j = await pedir("varrer-anexos", {});
+      prot += j.protegidos || 0;
+      falhas = j.falhas || [];
+    } while (j.restam && j.protegidos > 0 && rodada < 200);
+    st.textContent = "Varredura terminada: " + prot + " arquivo(s) trancado(s) agora." + (falhas.length ? "\n\n" + falhas.length + " não deu para trancar (continuam como estavam). Mande uma foto disto ao Claude:\n" + falhas.slice(0, 5).map(function(f) {
+      return "• " + f.id + " (" + (f.status || "") + ")";
+    }).join("\n") : "\n\nNenhum arquivo aberto na conta.");
+  } catch (e) {
+    st.textContent = "Parou: " + e.message + "\n\nO que já foi trancado continua trancado. Pode tentar de novo.";
   }
-  b.disabled=false;
+  b.disabled = false;
 }
-
-function mostrarErro(alvo,e){
-  alvo.className='';
-  let msg=e&&e.message||'erro';
-  if(/caderno de acessos ainda nao foi criado/i.test(msg))
-    msg='O caderno ainda não foi criado no banco. Falta rodar o criar-caderno-de-acessos.sql no Supabase.';
-  alvo.innerHTML='<div class="erro">Não consegui carregar: '+esc(msg)+'</div>';
+function mostrarErro(alvo, e) {
+  alvo.className = "";
+  let msg = e && e.message || "erro";
+  if (/caderno de acessos ainda nao foi criado/i.test(msg))
+    msg = "O caderno ainda não foi criado no banco. Falta rodar o criar-caderno-de-acessos.sql no Supabase.";
+  alvo.innerHTML = '<div class="erro">Não consegui carregar: ' + esc(msg) + "</div>";
 }
-
-// ================= CODIGO DO AUTENTICADOR =================
-// O bilhete fica so na memoria desta tela: recarregou, pede o codigo de novo.
-let _bilhete='', _relogioBilhete=null;
-function pedirCodigo(aviso){
-  _bilhete='';
-  if(_relogioAgora){ clearInterval(_relogioAgora); _relogioAgora=null; }
-  if(_relogioBilhete){ clearTimeout(_relogioBilhete); _relogioBilhete=null; }
-  document.getElementById('app').style.display='none';
-  document.getElementById('codigo-tela').style.display='flex';
-  document.getElementById('codigo-erro').textContent=aviso||'';
-  const c=document.getElementById('codigo-campo'); c.value=''; setTimeout(function(){ c.focus(); },50);
+let _bilhete = "", _relogioBilhete = null;
+function pedirCodigo(aviso) {
+  _bilhete = "";
+  if (_relogioAgora) {
+    clearInterval(_relogioAgora);
+    _relogioAgora = null;
+  }
+  if (_relogioBilhete) {
+    clearTimeout(_relogioBilhete);
+    _relogioBilhete = null;
+  }
+  document.getElementById("app").style.display = "none";
+  document.getElementById("codigo-tela").style.display = "flex";
+  document.getElementById("codigo-erro").textContent = aviso || "";
+  const c = document.getElementById("codigo-campo");
+  c.value = "";
+  setTimeout(function() {
+    c.focus();
+  }, 50);
 }
-async function abrirComCodigo(){
-  const campo=document.getElementById('codigo-campo'), erro=document.getElementById('codigo-erro'), btn=document.getElementById('codigo-btn');
-  if(btn.disabled) return;   // ja conferindo (Enter junto com o automatico)
-  const codigo=String(campo.value||'').replace(/\D/g,'');
-  if(codigo.length!==6){ erro.textContent='O código tem 6 números.'; campo.focus(); return; }
-  btn.disabled=true; btn.textContent='Conferindo...'; erro.textContent='';
-  try{
-    const r=await fetch(WORKER,{method:'POST',cache:'no-store',
-      headers:cabecalhos(null,{'X-Action':'auditoria-abrir'}),body:JSON.stringify({codigo:codigo})});
-    let j=null; try{ j=await r.json(); }catch(e){}
-    if(r.status===401){ sessaoExpirada(); return; }
-    if(!r.ok||!j||!j.bilhete){
-      erro.textContent=(j&&j.codigoErrado)?'Código errado. Confira no celular e digite o número que está aparecendo agora.'
-        :(r.status===405?'Esta parte ainda não está no Worker publicado no Cloudflare.'
-        :((j&&j.erro)||('Não consegui conferir (erro '+r.status+').')));
-      campo.value=''; campo.focus();
+async function abrirComCodigo() {
+  const campo = document.getElementById("codigo-campo"), erro = document.getElementById("codigo-erro"), btn = document.getElementById("codigo-btn");
+  if (btn.disabled) return;
+  const codigo = String(campo.value || "").replace(/\D/g, "");
+  if (codigo.length !== 6) {
+    erro.textContent = "O código tem 6 números.";
+    campo.focus();
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "Conferindo...";
+  erro.textContent = "";
+  try {
+    const r = await fetch(WORKER, {
+      method: "POST",
+      cache: "no-store",
+      headers: cabecalhos(null, { "X-Action": "auditoria-abrir" }),
+      body: JSON.stringify({ codigo })
+    });
+    let j = null;
+    try {
+      j = await r.json();
+    } catch (e) {
+    }
+    if (r.status === 401) {
+      sessaoExpirada();
       return;
     }
-    _bilhete=j.bilhete;
-    // Um pouco antes de vencer, pede o codigo de novo (em vez de deixar falhar no meio).
-    _relogioBilhete=setTimeout(function(){ pedirCodigo('A hora do código acabou. Digite um código novo.'); },
-      Math.max(60000,(j.validoAte||0)-Date.now()-30000));
-    document.getElementById('codigo-tela').style.display='none';
-    document.getElementById('app').style.display='';
-    irPara(abaAtual||'resumo');
-  }catch(e){ erro.textContent='Não consegui falar com o servidor. Confira a internet e tente de novo.'; }
-  finally{ btn.disabled=false; btn.textContent='Abrir'; }
-}
-document.addEventListener('keydown',function(e){
-  if(e.key==='Enter' && document.getElementById('codigo-tela').style.display!=='none') abrirComCodigo();
-});
-// Igual ao codigo do login: completou os 6 numeros, confere sozinho.
-let _conferindoCodigo=false;
-document.getElementById('codigo-campo').addEventListener('input',async function(){
-  const so=String(this.value||'').replace(/\D/g,'').slice(0,6);
-  if(so!==this.value) this.value=so;
-  if(so.length===6 && !_conferindoCodigo){
-    _conferindoCodigo=true;
-    try{ await abrirComCodigo(); }finally{ _conferindoCodigo=false; }
-  }
-});
-
-// ================= ENTRADA =================
-(function(){
-  const t=lerToken();
-  if(!t){
-    // Sem cracha: vai para o portal, a unica porta de entrada.
-    try{ (window.top||window).location.replace(PORTAL_URL); }catch(e){ location.replace(PORTAL_URL); }
-    return;
-  }
-  if(String(t.dados.r||'').toLowerCase()!=='admin'){
-    document.getElementById('so-admin').style.display='flex';
-    return;
-  }
-  document.getElementById('quem').textContent='· '+(t.dados.n||t.dados.u||'');
-  pedirCodigo('');
-})();
-
-// ---- JANELAS DO PROPRIO SISTEMA (pedido do Pedro, 17/11/2026) ----
-// No lugar do alert/confirm/prompt do navegador ("o site do sistema diz").
-// O estilo vem embutido para ficar igual em todos os modulos. Tudo devolve
-// Promise: quem precisa da resposta usa "await".
-//   avisoSistema(msg)               -> no lugar do alert (nao trava o codigo)
-//   await confirmarSistema(msg)     -> no lugar do confirm (true/false)
-//   await perguntarSistema(msg,val) -> no lugar do prompt (texto ou null)
-// A mensagem que comeca com uma frase curta seguida de linha em branco usa
-// essa frase como titulo da janela.
-function janelaSistemaGeral(op){
-  return new Promise(function(resolve){
-    const anterior=document.activeElement;
-    const j=document.createElement('dialog');
-    j.style.cssText='border:0;padding:0;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.25);'+
-      'max-width:500px;width:calc(100vw - 32px);position:fixed;inset:0;margin:auto;height:fit-content;'+
-      'max-height:calc(100vh - 32px);overflow:auto;font-family:inherit;color:#23282F;background:#fff';
-    const cab='padding:14px 18px;border-bottom:1px solid #EEF0F2;display:flex;justify-content:space-between;align-items:center;gap:10px';
-    const btn='padding:8px 16px;border-radius:8px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;border:1px solid ';
-    j.innerHTML='<div style="'+cab+'"><strong data-t style="font-size:15px"></strong>'+
-      '<button type="button" data-x aria-label="Fechar" style="border:1px solid #DEE1E5;background:#fff;border-radius:6px;width:28px;height:28px;cursor:pointer;color:#5A6370">✕</button></div>'+
-      '<div style="padding:16px 18px"><div data-m style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px"></div>'+
-      (op.campo?'<label data-r style="display:block;margin-top:12px;font-size:12px;color:#5A6370"></label>'+
-        '<input data-c type="'+(op.campo.senha?'password':'text')+'" autocomplete="'+(op.campo.senha?'new-password':'off')+'" '+
-        'style="width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border:1px solid #DEE1E5;border-radius:8px;font:inherit;font-size:14px">':'')+
-      '</div><div data-b style="padding:12px 18px;border-top:1px solid #EEF0F2;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"></div>';
-    j.querySelector('[data-t]').textContent=op.titulo||'Aviso';
-    j.querySelector('[data-m]').textContent=op.mensagem||'';
-    let escolha=null;
-    const fechar=function(v){ escolha=v; j.close(); };
-    const botoes=op.botoes||[{rotulo:'OK', valor:'ok', principal:true}];
-    botoes.forEach(function(b){
-      const e=document.createElement('button');
-      e.type='button'; e.textContent=b.rotulo;
-      e.style.cssText=btn+(b.principal?'#0E8FA6;background:#1FB6CF;color:#fff':'#DEE1E5;background:#fff;color:#23282F');
-      e.onclick=function(){ fechar(b.valor); };
-      j.querySelector('[data-b]').appendChild(e);
-    });
-    if(op.campo){
-      j.querySelector('[data-r]').textContent=op.campo.rotulo||'';
-      const c=j.querySelector('[data-c]');
-      c.value=op.campo.valor||'';
-      c.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); fechar(botoes[botoes.length-1].valor); } });
+    if (!r.ok || !j || !j.bilhete) {
+      erro.textContent = j && j.codigoErrado ? "Código errado. Confira no celular e digite o número que está aparecendo agora." : r.status === 405 ? "Esta parte ainda não está no Worker publicado no Cloudflare." : j && j.erro || "Não consegui conferir (erro " + r.status + ").";
+      campo.value = "";
+      campo.focus();
+      return;
     }
-    j.querySelector('[data-x]').onclick=function(){ fechar(null); };
-    j.addEventListener('keydown',function(e){ e.stopPropagation(); });
-    j.addEventListener('close',function(){
-      const texto=op.campo?j.querySelector('[data-c]').value:'';
+    _bilhete = j.bilhete;
+    _relogioBilhete = setTimeout(
+      function() {
+        pedirCodigo("A hora do código acabou. Digite um código novo.");
+      },
+      Math.max(6e4, (j.validoAte || 0) - Date.now() - 3e4)
+    );
+    document.getElementById("codigo-tela").style.display = "none";
+    document.getElementById("app").style.display = "";
+    irPara(abaAtual || "resumo");
+  } catch (e) {
+    erro.textContent = "Não consegui falar com o servidor. Confira a internet e tente de novo.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Abrir";
+  }
+}
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Enter" && document.getElementById("codigo-tela").style.display !== "none") abrirComCodigo();
+});
+let _conferindoCodigo = false;
+document.getElementById("codigo-campo").addEventListener("input", async function() {
+  const so = String(this.value || "").replace(/\D/g, "").slice(0, 6);
+  if (so !== this.value) this.value = so;
+  if (so.length === 6 && !_conferindoCodigo) {
+    _conferindoCodigo = true;
+    try {
+      await abrirComCodigo();
+    } finally {
+      _conferindoCodigo = false;
+    }
+  }
+});
+(function() {
+  const t = lerToken();
+  if (!t) {
+    try {
+      (window.top || window).location.replace(PORTAL_URL);
+    } catch (e) {
+      location.replace(PORTAL_URL);
+    }
+    return;
+  }
+  if (String(t.dados.r || "").toLowerCase() !== "admin") {
+    document.getElementById("so-admin").style.display = "flex";
+    return;
+  }
+  document.getElementById("quem").textContent = "· " + (t.dados.n || t.dados.u || "");
+  pedirCodigo("");
+})();
+function janelaSistemaGeral(op) {
+  return new Promise(function(resolve) {
+    const anterior = document.activeElement;
+    const j = document.createElement("dialog");
+    j.style.cssText = "border:0;padding:0;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.25);max-width:500px;width:calc(100vw - 32px);position:fixed;inset:0;margin:auto;height:fit-content;max-height:calc(100vh - 32px);overflow:auto;font-family:inherit;color:#23282F;background:#fff";
+    const cab = "padding:14px 18px;border-bottom:1px solid #EEF0F2;display:flex;justify-content:space-between;align-items:center;gap:10px";
+    const btn = "padding:8px 16px;border-radius:8px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;border:1px solid ";
+    j.innerHTML = '<div style="' + cab + '"><strong data-t style="font-size:15px"></strong><button type="button" data-x aria-label="Fechar" style="border:1px solid #DEE1E5;background:#fff;border-radius:6px;width:28px;height:28px;cursor:pointer;color:#5A6370">✕</button></div><div style="padding:16px 18px"><div data-m style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px"></div>' + (op.campo ? '<label data-r style="display:block;margin-top:12px;font-size:12px;color:#5A6370"></label><input data-c type="' + (op.campo.senha ? "password" : "text") + '" autocomplete="' + (op.campo.senha ? "new-password" : "off") + '" style="width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border:1px solid #DEE1E5;border-radius:8px;font:inherit;font-size:14px">' : "") + '</div><div data-b style="padding:12px 18px;border-top:1px solid #EEF0F2;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"></div>';
+    j.querySelector("[data-t]").textContent = op.titulo || "Aviso";
+    j.querySelector("[data-m]").textContent = op.mensagem || "";
+    let escolha = null;
+    const fechar = function(v) {
+      escolha = v;
+      j.close();
+    };
+    const botoes = op.botoes || [{ rotulo: "OK", valor: "ok", principal: true }];
+    botoes.forEach(function(b) {
+      const e = document.createElement("button");
+      e.type = "button";
+      e.textContent = b.rotulo;
+      e.style.cssText = btn + (b.principal ? "#0E8FA6;background:#1FB6CF;color:#fff" : "#DEE1E5;background:#fff;color:#23282F");
+      e.onclick = function() {
+        fechar(b.valor);
+      };
+      j.querySelector("[data-b]").appendChild(e);
+    });
+    if (op.campo) {
+      j.querySelector("[data-r]").textContent = op.campo.rotulo || "";
+      const c = j.querySelector("[data-c]");
+      c.value = op.campo.valor || "";
+      c.addEventListener("keydown", function(e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          fechar(botoes[botoes.length - 1].valor);
+        }
+      });
+    }
+    j.querySelector("[data-x]").onclick = function() {
+      fechar(null);
+    };
+    j.addEventListener("keydown", function(e) {
+      e.stopPropagation();
+    });
+    j.addEventListener("close", function() {
+      const texto = op.campo ? j.querySelector("[data-c]").value : "";
       j.remove();
-      if(anterior&&anterior.isConnected&&anterior.focus) anterior.focus();
-      resolve({botao:escolha, texto:texto});
-    },{once:true});
+      if (anterior && anterior.isConnected && anterior.focus) anterior.focus();
+      resolve({ botao: escolha, texto });
+    }, { once: true });
     document.body.appendChild(j);
     j.showModal();
-    const foco=op.campo?j.querySelector('[data-c]'):j.querySelector('[data-b]').lastChild;
-    if(foco) foco.focus();
+    const foco = op.campo ? j.querySelector("[data-c]") : j.querySelector("[data-b]").lastChild;
+    if (foco) foco.focus();
   });
 }
-function separarTituloSistema(msg, padrao){
-  const t=String(msg==null?'':msg);
-  const i=t.indexOf('\n\n');
-  if(i>0 && i<=60 && t.slice(0,i).indexOf('\n')<0) return {titulo:t.slice(0,i).replace(/[.:]\s*$/,''), corpo:t.slice(i+2)};
-  return {titulo:padrao, corpo:t};
+function separarTituloSistema(msg, padrao) {
+  const t = String(msg == null ? "" : msg);
+  const i = t.indexOf("\n\n");
+  if (i > 0 && i <= 60 && t.slice(0, i).indexOf("\n") < 0) return { titulo: t.slice(0, i).replace(/[.:]\s*$/, ""), corpo: t.slice(i + 2) };
+  return { titulo: padrao, corpo: t };
 }
-function avisoSistema(msg){
-  const p=separarTituloSistema(msg,'Aviso');
-  return janelaSistemaGeral({titulo:p.titulo, mensagem:p.corpo});
+function avisoSistema(msg) {
+  const p = separarTituloSistema(msg, "Aviso");
+  return janelaSistemaGeral({ titulo: p.titulo, mensagem: p.corpo });
 }
-async function confirmarSistema(msg, rotuloOk, rotuloCancelar){
-  const p=separarTituloSistema(msg,'Confirmar');
-  const r=await janelaSistemaGeral({titulo:p.titulo, mensagem:p.corpo, botoes:[
-    {rotulo:rotuloCancelar||'Cancelar', valor:'nao'},{rotulo:rotuloOk||'Confirmar', valor:'sim', principal:true}]});
-  return r.botao==='sim';
+async function confirmarSistema(msg, rotuloOk, rotuloCancelar) {
+  const p = separarTituloSistema(msg, "Confirmar");
+  const r = await janelaSistemaGeral({ titulo: p.titulo, mensagem: p.corpo, botoes: [
+    { rotulo: rotuloCancelar || "Cancelar", valor: "nao" },
+    { rotulo: rotuloOk || "Confirmar", valor: "sim", principal: true }
+  ] });
+  return r.botao === "sim";
 }
-// Devolve o texto digitado, ou null se cancelou (igual ao prompt). Pergunta
-// que fala de senha ganha campo escondido.
-async function perguntarSistema(msg, valorInicial){
-  const p=separarTituloSistema(msg,'Informe');
-  const senha=/senha/i.test(String(msg||''));
-  const r=await janelaSistemaGeral({titulo:p.titulo, mensagem:p.corpo,
-    campo:{rotulo:'', valor:valorInicial==null?'':String(valorInicial), senha:senha},
-    botoes:[{rotulo:'Cancelar', valor:'nao'},{rotulo:'OK', valor:'sim', principal:true}]});
-  return r.botao==='sim' ? r.texto : null;
+async function perguntarSistema(msg, valorInicial) {
+  const p = separarTituloSistema(msg, "Informe");
+  const senha = /senha/i.test(String(msg || ""));
+  const r = await janelaSistemaGeral({
+    titulo: p.titulo,
+    mensagem: p.corpo,
+    campo: { rotulo: "", valor: valorInicial == null ? "" : String(valorInicial), senha },
+    botoes: [{ rotulo: "Cancelar", valor: "nao" }, { rotulo: "OK", valor: "sim", principal: true }]
+  });
+  return r.botao === "sim" ? r.texto : null;
 }
 </script>
 </body>

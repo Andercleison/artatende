@@ -1,13 +1,11 @@
-/* Cara da ART na demonstracao: amarelo e preto da logo.
-   Seletores com "html body" para ganhar das regras do ambiente de teste,
-   que tambem usam !important. */
+
 html body #faixa-teste{
   background:#FDD800 !important; color:#12161C !important;
   box-shadow:0 1px 0 rgba(0,0,0,.15) !important;
 }
-/* A faixa nao recebe clique (para nao atrapalhar a tela); o link sim. */
+
 html body #faixa-teste a{ pointer-events:auto; cursor:pointer; color:#12161C !important; }
-/* Uma linha só: em tela estreita troca pelo texto curto em vez de cortar. */
+
 html body #faixa-teste{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 8px; }
 html body #faixa-teste .demo-curto{ display:none; }
 html body #faixa-teste a.demo-inicio{
@@ -30,7 +28,7 @@ html body .topbar .topbar-logo,
 html body .topbar .logo,
 html body .topbar .brand{ color:#FDD800 !important; }
 
-/* Tela de entrada */
+
 html body .login-screen{ background:#12161C !important; }
 html body .login-logo img{ display:block; width:120px; height:auto; margin:0 auto 6px; border-radius:10px; }
 .demo-acesso{
