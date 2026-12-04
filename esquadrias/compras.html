@@ -930,7 +930,6 @@ function faseDaCompra(r) {
     especial,
     janelas,
     atual,
-    // Ja nao da para comprar fora do estado? E a hora de trocar de fornecedor.
     foraVenceu: diasAte(janelas[0].ate) < 0
   };
 }
@@ -1578,21 +1577,10 @@ async function saveEntry() {
       comprasGrupo: data[modalType][editId].comprasGrupo || "juntas"
     } : {},
     attachments: editId !== null ? data[modalType][editId].attachments || [] : [],
-    // O pedido de material vem junto do registro antigo. Este objeto e montado
-    // do zero a cada gravacao: sem esta linha, editar qualquer campo apagaria
-    // o pedido em aberto — foi exatamente o que ja aconteceu com os anexos.
     pedido: editId !== null ? data[modalType][editId].pedido || null : null,
-    // As datas que o Gerenciamento de Obra mandou (16/11/2026). Mesmo motivo
-    // do pedido acima: sem isto, editar o orcamento apagaria o vinculo, e o
-    // prazo voltaria a contar da entrega ate a Obra salvar de novo.
     datasObra: editId !== null ? data[modalType][editId].datasObra || null : duplicandoDe ? duplicandoDe.datasObra || null : null,
-    // Pedido feito (16/11/2026): sem esta linha, editar o orcamento apagaria
-    // a marca do pedido e o vinculo com as contas do Financeiro.
     pedidoFeito: editId !== null ? data[modalType][editId].pedidoFeito || null : null,
-    // Pagamento combinado e material (16/11/2026).
     pagamento: lerPagamentoDoModal(editId !== null ? data[modalType][editId] : null),
-    // 'producao' e nao 'material': 'material' ja e o NOME do material
-    // (Perfil Aluminio...). Usar o mesmo nome apagava esse texto.
     producao: lerMaterialDoModal(editId !== null ? data[modalType][editId] : null)
   };
   if (modalType === "pago") entry.dataPag = document.getElementById("f-datapag").value;
@@ -3904,8 +3892,6 @@ const SITUACOES_MATERIAL = [
   ["aguardando", "Aguardando pagamento para produzir"],
   ["producao", "Em produção"],
   ["pronto", "Pronto"],
-  // 'transporte' (16/11/2026): ja saiu do fornecedor e vem pela
-  // transportadora — tem previsao de chegada para conferir.
   ["transporte", "Enviado — na transportadora"],
   ["retirado", "Retirado / chegou"]
 ];

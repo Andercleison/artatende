@@ -997,9 +997,6 @@ async function fazerLoginWorker(user, senha, codigo) {
       signal: ctl ? ctl.signal : void 0,
       method: "POST",
       cache: "no-store",
-      // X-Sistema so diz ao Worker o AMBIENTE, para o caderno de acessos anotar
-      // a entrada (ou a senha errada) no lado certo. A lista de usuarios e a
-      // mesma nos dois.
       headers: {
         "Content-Type": "application/json",
         "X-Action": "login",

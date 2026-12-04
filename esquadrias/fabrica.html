@@ -2795,7 +2795,6 @@ function renderVaos() {
     const fundo = pend ? "#fdf6e3" : v.inst ? "#eaf7ef" : "var(--gray-1)";
     const borda = pend ? "#e8d9a8" : v.inst ? "#bfe3cd" : "var(--gray-2)";
     return '<div style="border-radius:7px;background:' + fundo + ";border:1px solid " + borda + ';padding:5px 7px;margin-bottom:2px"><div style="display:flex;gap:6px;align-items:center"><input type="checkbox" ' + (v.inst ? "checked" : "") + ` onchange="alternarVao('` + v.id + `')" title="Marcar como instalado" style="width:16px;height:16px;cursor:pointer;flex-shrink:0"><input value="` + esc(v.tipo) + `" placeholder="P1" onchange="editarVao('` + v.id + `','tipo',this.value)" style="width:78px;padding:4px 6px;border:1px solid var(--gray-3);border-radius:6px;font-size:12px;font-family:inherit;font-weight:600"><input value="` + esc(v.local) + `" placeholder="onde fica" onchange="editarVao('` + v.id + `','local',this.value)" style="flex:1;min-width:80px;padding:4px 6px;border:1px solid var(--gray-3);border-radius:6px;font-size:12px;font-family:inherit"><span style="font-size:10.5px;color:var(--gray-4);white-space:nowrap">` + (v.larg ? v.larg + "x" + v.alt : "") + "</span>" + (v.inst ? '<span style="font-size:10px;color:' + (pend ? "#b9770e" : "#1e8449") + ';white-space:nowrap" title="' + esc(v.quemInst || "") + '">' + fmtQuando(v.dtInst) + "</span>" : "") + `<button type="button" onclick="anotarVao('` + v.id + `')" title="Anotar o que falta" style="border:0;background:transparent;cursor:pointer;font-size:13px;flex-shrink:0;opacity:` + (v.obs ? "1" : ".45") + `">&#9998;</button><button type="button" onclick="removerVao('` + v.id + `')" title="Remover" style="border:0;background:transparent;color:#c0392b;cursor:pointer;font-size:15px;flex-shrink:0">&times;</button></div>` + // A anotação vai numa linha própria, com a largura toda: "falta silicone
-    // no lado direito" não cabe espremido entre a medida e os botões.
     (v.obs ? '<div style="font-size:11px;color:#8a6d1f;padding:3px 2px 0 24px;line-height:1.4">&#9888; ' + esc(v.obs) + "</div>" : "") + "</div>";
   }).join("");
 }
@@ -3110,7 +3109,6 @@ function render() {
 }
 function htmlCartao(o) {
   return '<div class="cartao ' + classePrazo(o) + `" onclick="abrirFicha('` + o.id + `')"><div class="cartao-titulo">` + esc(o.cliente || "(sem cliente)") + (o.obra ? ' <span style="font-weight:400;color:var(--gray-5)">· ' + esc(o.obra) + "</span>" : "") + '</div><div class="cartao-meta">' + pillPrazo(o) + pillEspera(o) + pillVaos(o) + pillMedicao(o) + (o.tipo ? '<span class="pill pill-tipo">' + esc(o.tipo) + "</span>" : "") + (o.responsavel ? '<span class="pill pill-resp">' + esc(o.responsavel) + "</span>" : "") + // Clipe com o numero de documentos: mostra de longe quais obras ja tem
-  // a lista do CEM e quais ainda estao esperando.
   (o.docs && o.docs.length ? '<span class="pill" style="background:#e0f2f5;color:#0e7490" title="' + o.docs.length + ' documento(s) anexado(s)">&#128206; ' + o.docs.length + "</span>" : "") + "</div></div>";
 }
 function htmlQuadro(lista) {
@@ -3585,8 +3583,6 @@ function htmlLinhaEtapas(o) {
 }
 const CAMPOS = {
   cliente: { rotulo: "Cliente" },
-  // A chave continua 'obra' de proposito: mudar o nome interno exigiria
-  // converter os dados ja gravados. So o rotulo mudou.
   obra: { rotulo: "Contrato (CT)" },
   tipo: { rotulo: "Tipo" },
   responsavel: { rotulo: "Responsável" },
@@ -3713,7 +3709,6 @@ async function salvarFicha(manterAberta) {
   const novo = {
     cliente,
     obra,
-    // Vazio = a opcao "manter" de um tipo desativado: fica o que ja estava.
     tipo: document.getElementById("f-tipo").value || (fichaBase && fichaBase.tipo || ""),
     responsavel: document.getElementById("f-resp").value.trim(),
     prazo: document.getElementById("f-prazo").value,

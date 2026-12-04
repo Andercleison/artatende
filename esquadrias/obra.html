@@ -373,7 +373,7 @@ try {
         <div class="fg span2"><label>Empresa que assina</label>
           <select id="f-ctr-empresa"></select>
           <span class="dica">Sai no alto, no Manual de Uso e na assinatura. A lista vem do botão Contrato, no topo.</span></div>
-        <div class="fg"><label>Nº do pedido no contrato</label><input id="f-ctr-numero" placeholder="Ex.: 0073 ou PORMADE/5">
+        <div class="fg"><label>Nº do pedido no contrato</label><input id="f-ctr-numero" placeholder="Ex.: 0073">
           <span class="dica">Em branco, sai o CT com 4 dígitos.</span></div>
         <div class="fg"><label>Nº da proposta comercial</label><input id="f-ctr-proposta" placeholder="Ex.: ORC-26-03-0023_RV8">
           <span class="dica">Como está no alto da proposta. O contrato cita este número.</span></div>
@@ -2055,11 +2055,6 @@ function medicaoQueVale(c) {
 function contasDe(c) {
   const med = medicaoQueVale(c);
   return {
-    // Sem medição o prazo de material nem entra na conta: o que manda é a
-    // folga depois do fechamento. Com medição, prazo em branco NÃO é zero —
-    // sem ele a conta não existe, e sem esta trava Number('') daria 0 e a
-    // tela mostraria a própria data da medição como resposta (pego no teste
-    // em 15/10/2026).
     limiteMaterial: med ? String(c.prazoMaterial == null ? "" : c.prazoMaterial).trim() === "" ? "" : voltaDiasUteis(med, c.prazoMaterial) : somaDiasUteis(c.fechamento, FOLGA_PARA_REVISAR),
     projEntrada: somaDiasUteis(med, c.diasProd),
     entrega: somaDiasUteis(c.projEntrada || somaDiasUteis(med, c.diasProd), c.diasInst)
@@ -2115,8 +2110,6 @@ function mudouSituacaoMedicao() {
 function lerFicha() {
   const v = (id) => document.getElementById(id).value.trim();
   return {
-    // Grava com os 4 digitos do papel: digitar 6 guarda 0006. Contrato com mais
-    // de 4 digitos, ou com letra e traco (116-113), fica como foi digitado.
     ct: ctFormatado(v("f-ct")),
     ano: v("f-ano"),
     cliente: v("f-cliente"),
@@ -3117,111 +3110,46 @@ const LOGO_ART = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5v
 const MODELOS_CONTRATO_PADRAO = [
   {
     id: "esquadrias",
-    nome: "Esquadrias de alumínio — industrialização com fornecimento",
-    dica: "O de sempre: esquadrias fabricadas sob medida, com material e instalação. Sai com o Manual de Uso e Conservação no fim.",
-    titulo: "CONTRATO PARTICULAR DE INDUSTRIALIZAÇÃO COM FORNECIMENTO DE MATERIAIS SOB ENCOMENDA DO CONSUMIDOR",
+    nome: "Esquadrias sob medida — fabricação e instalação (modelo de exemplo)",
+    dica: "Texto de exemplo da demonstração. Na implantação, entra o contrato da própria empresa, revisado pelo advogado dela.",
+    titulo: "CONTRATO DE FABRICAÇÃO E INSTALAÇÃO DE ESQUADRIAS SOB MEDIDA",
     rotuloNumero: "Nº do Pedido",
     usaObjeto: false,
     blocos: [
       { tipo: "dados", id: "c1", titulo: "DADOS DA CONTRATADA", parte: "contratada", campos: ["nome", "cnpj", "endereco", "telefone", "orcamentista", "consultor"] },
       { tipo: "dados", id: "c2", titulo: "DADOS DO CONTRATANTE", parte: "contratante", campos: ["nome", "doc", "endereco", "contato"] },
-      { tipo: "clausula", id: "c3", titulo: "CLÁUSULA PRIMEIRA – DO OBJETO (OBRA)", texto: "O objeto da presente contratação é a industrialização sob encomenda do consumidor contratante das esquadrias constantes no escopo da proposta comercial nº {{proposta}}, anexa ao presente instrumento.\n\nParágrafo Primeiro – As esquadrias objeto deste contrato serão confeccionadas exclusivamente para atender às medidas, tipologias e especificações da obra personalíssima do CONTRATANTE.\n\nParágrafo Segundo – Após iniciada a fabricação das esquadrias nos termos aprovados pelo CONTRATANTE, não será admitida devolução dos materiais ou restituição das quantias pagas, salvo em caso de defeito de fabricação devidamente comprovado." },
-      { tipo: "clausula", id: "c4", titulo: "CLÁUSULA SEGUNDA – DO VALOR", texto: "O valor total deste contrato é de {{valor}} ({{valorExtenso}}), correspondentes aos materiais empregados e à mão de obra de fabricação e instalação." },
-      { tipo: "clausula", id: "c5", titulo: "CLÁUSULA TERCEIRA – DA FORMA DE PAGAMENTO", texto: "O valor discriminado na cláusula anterior será pago da seguinte forma: {{pagamento}}\n\nParágrafo Único – Finalizada a produção das esquadrias e materiais objeto deste contrato, o CONTRATANTE deverá honrar integralmente os pagamentos ajustados, independentemente de a instalação já ter ocorrido, sob pena de execução judicial do presente contrato." },
-      { tipo: "clausula", id: "c6", titulo: "CLÁUSULA QUARTA – DO PRAZO DE PRODUÇÃO, ENTREGA E INSTALAÇÃO", texto: "O prazo para fabricação, entrega e instalação das esquadrias objeto deste contrato será de {{prazoDias}} ({{prazoExtenso}}) dias {{prazoTipo}}, contados exclusivamente a partir da liberação total dos vãos da obra pelo CONTRATANTE e da confirmação formal da CONTRATADA acerca das condições técnicas adequadas para início da produção.\n\nData estimada de entrega: sujeita à liberação integral da obra, nos termos desta cláusula.\n\nParágrafo Primeiro – Considera-se “vão liberado” aquele que estiver integralmente apto para conferência final de medidas e posterior instalação das esquadrias, devendo obrigatoriamente apresentar:\n\na) vãos completamente finalizados;\nb) soleiras, peitoris e pedras devidamente instalados;\nc) paredes rebocadas, alinhadas e esquadrejadas;\nd) aplicação de massa corrida com lixamento concluído;\ne) ausência de umidade, infiltrações ou impedimentos técnicos;\nf) livre acesso para medição, transporte e instalação das esquadrias.\n\nParágrafo Segundo – A aplicação da primeira demão de tinta não constitui requisito obrigatório para liberação dos vãos, desde que as superfícies estejam devidamente emassadas e lixadas.\n\nParágrafo Terceiro – A CONTRATADA não realizará fabricação, entrega ou instalação parcial das esquadrias, considerando que o processo industrial depende da otimização técnica dos perfis de alumínio, vidros, ferragens e demais componentes, os quais são produzidos em conjunto conforme planejamento fabril e logístico da obra.\n\nParágrafo Quarto – A produção das esquadrias somente será iniciada após a liberação integral de todos os vãos contemplados neste contrato, salvo ajuste expresso e formalizado entre as partes mediante termo aditivo.\n\nParágrafo Quinto – Caso a obra não esteja apta para conferência de medidas, fabricação ou instalação, o prazo contratual ficará automaticamente suspenso, sem qualquer penalidade à CONTRATADA, reiniciando-se integralmente após a regularização e nova liberação formal da obra.\n\nParágrafo Sexto – Eventuais deslocamentos técnicos improdutivos realizados pela CONTRATADA em razão da não liberação adequada da obra poderão ser cobrados do CONTRATANTE, mediante prévia comunicação.\n\nParágrafo Sétimo – A data estimada de entrega prevista neste contrato poderá ser readequada automaticamente caso ocorram atrasos na obra civil, indisponibilidade dos vãos ou quaisquer fatores externos que impeçam o regular andamento da produção ou instalação.\n\nParágrafo Oitavo – A insistência do CONTRATANTE em realizar instalação parcial, fora do planejamento técnico da CONTRATADA, poderá acarretar cobrança adicional de mobilização, transporte, armazenagem, remanejamento de equipe e reinstalação logística, sem prejuízo da readequação dos prazos inicialmente previstos." },
-      { tipo: "clausula", id: "c7", titulo: "CLÁUSULA QUINTA – DA RESPONSABILIDADE PELA LIBERAÇÃO DA OBRA", texto: "Nos termos dos artigos 421, 422 e 475 do Código Civil Brasileiro, bem como em observância à boa-fé objetiva e à natureza personalizada da industrialização sob encomenda, fica estabelecido que o cumprimento dos prazos pela CONTRATADA depende diretamente da liberação técnica da obra pelo CONTRATANTE.\n\nParágrafo Primeiro – A impossibilidade de fabricação, medição, entrega ou instalação decorrente de pendências da obra civil, acabamentos incompletos, desalinhamentos estruturais, ausência de pedras, massa corrida, lixamento ou quaisquer condições inadequadas do local não caracterizará atraso da CONTRATADA.\n\nParágrafo Segundo – Em razão da natureza personalizada e não seriada dos produtos objeto deste contrato, o CONTRATANTE declara ciência de que a fabricação das esquadrias ocorre de forma planejada, técnica e integrada, não sendo exigível produção fracionada ou instalação parcial sem concordância expressa da CONTRATADA.\n\nParágrafo Terceiro – O CONTRATANTE declara ciência de que alterações no cronograma da obra civil impactam diretamente o planejamento industrial, logístico e operacional da CONTRATADA, autorizando desde já a readequação proporcional dos prazos inicialmente previstos." },
-      { tipo: "clausula", id: "c8", titulo: "CLÁUSULA SEXTA – AUTORIZAÇÃO PARA VISTORIA DA OBRA", texto: "A CONTRATADA fica autorizada pelo CONTRATANTE, sempre que necessário, a visitar a obra para conferência técnica e confirmação das medidas dos vãos das esquadrias contratadas.\n\nParágrafo Único – As visitas serão comunicadas com antecedência mínima de 01 (um) dia útil." },
-      { tipo: "clausula", id: "c9", titulo: "CLÁUSULA SÉTIMA – DA RESCISÃO", texto: "Na hipótese de rescisão sem justo motivo, a parte que der causa pagará à outra multa equivalente a 20% (vinte por cento) sobre o valor total do contrato.\n\nParágrafo Primeiro – Caso o pedido de rescisão ocorra em até 07 (sete) dias corridos após a assinatura deste contrato, haverá restituição dos valores pagos, descontando-se os custos já empregados em materiais, projetos e fabricação.\n\nParágrafo Segundo – Após o oitavo dia corrido da assinatura, a parte que solicitar a rescisão pagará multa equivalente a 25% (vinte e cinco por cento) sobre o valor total do contrato." },
-      { tipo: "clausula", id: "c10", titulo: "CLÁUSULA OITAVA – GARANTIA", texto: "A CONTRATADA oferece manutenção gratuita pelo prazo de 12 (doze) meses, observadas as condições do Termo de Garantia e Manual de Uso e Conservação anexos.\n\n1 – 90 dias para vícios aparentes;\n2 – 01 ano para motores, componentes elétricos, borrachas, escovas, fechos, articulações e roldanas;\n3 – 05 anos para perfis de alumínio, pintura, anodização, ACM e fixadores.\n\nParágrafo Primeiro – A garantia não cobre componentes ou serviços de terceiros agregados à esquadria, tais como automações externas, iluminação, fechaduras eletrônicas e similares." },
-      { tipo: "clausula", id: "c11", titulo: "CLÁUSULA NONA – MATERIAIS E SERVIÇOS INCLUSOS", texto: "Estão inclusos no presente contrato:\n\na) perfis de alumínio liga 6060-T5;\nb) pintura eletrostática ou anodização;\nc) acessórios e componentes;\nd) contramarcos e arremates, quando previstos;\ne) mão de obra de fabricação e instalação;\nf) fornecimento e instalação de vidros conforme escopo;\ng) transporte dos materiais até a obra.\n\nParágrafo Primeiro – Toda a infraestrutura necessária para a execução dos serviços de instalação das esquadrias, incluindo equipamentos operacionais como escadas, andaimes, plataformas, ferramentas, suportes, fixações, insumos complementares e demais itens indispensáveis à perfeita execução dos serviços, será fornecida pela CONTRATADA, não sendo de responsabilidade do CONTRATANTE, salvo nos casos expressamente previstos neste contrato." },
-      { tipo: "clausula", id: "c12", titulo: "CLÁUSULA DÉCIMA – ESTANQUEIDADE E DESEMPENHO ESTRUTURAL", texto: "Os produtos objeto deste contrato atendem às normas técnicas brasileiras aplicáveis, incluindo:\n\nNBR 10821;\nNBR 6123;\nNBR 7199;\nNBR 14697;\nNBR 14718;\ndemais normas correlatas aplicáveis ao sistema contratado." },
-      { tipo: "clausula", id: "c13", titulo: "CLÁUSULA DÉCIMA PRIMEIRA – PROJETO EXECUTIVO E FABRICAÇÃO", texto: "O projeto executivo, arquitetônico e quadro de esquadrias servirão como base técnica para fabricação das peças contratadas." },
-      { tipo: "clausula", id: "c14", titulo: "CLÁUSULA DÉCIMA SEGUNDA – CONTROLE DE QUALIDADE", texto: "O CONTRATANTE poderá realizar inspeções previamente agendadas durante o processo de fabricação." },
-      { tipo: "clausula", id: "c15", titulo: "CLÁUSULA DÉCIMA TERCEIRA – CONSIDERAÇÕES GERAIS", texto: "a) acessórios nacionais das marcas Udinese, FERMAX ou FISE;\nb) vedações em EPDM e fixadores galvanizados;\nc) impostos inclusos para materiais postos em Rondônia;\nd) execução em horário comercial;\ne) armazenamento e canteiro por conta da obra, preferencialmente em local coberto e seguro." },
-      { tipo: "clausula", id: "c16", titulo: "CLÁUSULA DÉCIMA QUARTA – IMPREVISTOS", texto: "Caso ocorram chuvas ou eventos climáticos que impeçam a instalação das esquadrias, os serviços serão temporariamente suspensos, sendo os dias paralisados acrescidos ao prazo estimado.\n\nParágrafo Único – Alterações quantitativas ou tipológicas nas esquadrias implicarão revisão do orçamento e dos prazos." },
-      { tipo: "clausula", id: "c17", titulo: "CLÁUSULA DÉCIMA QUINTA – CONTATO", texto: "E-mail: {{email}}\nTelefone: {{contratadaTelefone}}" },
-      { tipo: "clausula", id: "c18", titulo: "CLÁUSULA DÉCIMA SEXTA – FORO", texto: "Fica eleito o foro da Comarca de Porto Velho/RO para dirimir quaisquer controvérsias oriundas deste contrato." },
+      { tipo: "clausula", id: "c3", titulo: "1. O QUE ESTÁ SENDO CONTRATADO", texto: "A CONTRATADA vai fabricar e instalar as esquadrias descritas na proposta comercial nº {{proposta}}, que faz parte deste contrato.\n\nAs esquadrias são feitas sob medida para a obra do CONTRATANTE. Depois de iniciada a fabricação, não há devolução, salvo defeito de fabricação." },
+      { tipo: "clausula", id: "c4", titulo: "2. VALOR E PAGAMENTO", texto: "O valor total é de {{valor}} ({{valorExtenso}}), com material, fabricação e instalação.\n\nForma de pagamento: {{pagamento}}" },
+      { tipo: "clausula", id: "c5", titulo: "3. PRAZO", texto: "O prazo é de {{prazoDias}} ({{prazoExtenso}}) dias {{prazoTipo}}, contados a partir da medição final dos vãos.\n\nO prazo fica parado enquanto a obra não estiver pronta para medir ou instalar, e durante chuva que impeça a instalação." },
+      { tipo: "clausula", id: "c6", titulo: "4. OBRA PRONTA PARA RECEBER AS ESQUADRIAS", texto: "Cabe ao CONTRATANTE deixar os vãos prontos e com acesso livre para a medição e a instalação. A CONTRATADA avisa a data da visita com pelo menos 1 (um) dia útil de antecedência." },
+      { tipo: "clausula", id: "c7", titulo: "5. GARANTIA", texto: "A CONTRATADA dá garantia de 12 (doze) meses a partir da entrega, para defeitos de fabricação e de instalação. A garantia não cobre mau uso, batidas, nem itens instalados por terceiros." },
+      { tipo: "clausula", id: "c8", titulo: "6. CANCELAMENTO", texto: "Quem cancelar sem motivo justo paga à outra parte multa de 10% (dez por cento) do valor total, além dos custos de material e fabricação já feitos." },
+      { tipo: "clausula", id: "c9", titulo: "7. CONTATO E FORO", texto: "Contato da CONTRATADA: {{contratadaTelefone}} · {{email}}\n\nFica eleito o foro de {{cidadeForo}} para resolver qualquer questão deste contrato." },
       { tipo: "assinaturas" },
       { tipo: "pagina" },
-      { tipo: "clausula", id: "c19", titulo: "MANUAL DE USO E CONSERVAÇÃO DE ESQUADRIAS DE ALUMÍNIO", texto: "Com o objetivo de permitir aos seus usuários a utilização contínua de portas e janelas com o máximo de conforto, bem como indica a melhor maneira de limpar e conservá-las para que mantenham suas características de funcionalidade ao longo de sua vida útil.\n\nDeve ser lido com muita atenção por todos os ocupantes, usuários e responsáveis pela limpeza e conservação das esquadrias." },
-      { tipo: "clausula", id: "c20", titulo: "LIMPEZA", texto: "Para que as esquadrias de seu imóvel se mantenham como novas, em perfeito funcionamento por muitos anos e vigorem as garantias estabelecidas no termo de garantia, devem ser seguidas atentamente as seguintes recomendações:\n\nA limpeza de todas as suas partes e componentes, inclusive vidros, deverá ser feita com a utilização de uma solução de água e detergente neutro a 5% com o auxílio de esponja ou pano macio, observando os seguintes intervalos de tempo:\n\nNo mínimo a cada 12 (doze) meses em zona urbana ou rural;\nNo mínimo a cada 3 (três) meses em zona marinha ou industrial.\n\nNão utilizar para limpeza das guarnições de vedação os seguintes materiais: vaselina, combustíveis em geral, solventes, ácidos diluídos, querosene, lubrificantes sintéticos, benzeno, óleo mineral, thinner, tolueno e toluol.\n\nNão usar em hipótese alguma, detergentes saponáceos, esponjas de aço ou material áspero, lixas, abrasivos, produtos ácidos ou alcalinos, produtos derivados de petróleo, objetos cortantes ou perfurantes para auxiliar a limpeza de locais de difícil acesso (neste caso, usar pincel de cerdas macias embebido em solução de uso permitido).\n\nAs portas e janelas exigem que seus trilhos inferiores, superiores e laterais sejam mantidos limpos, inclusive durante e após a instalação na obra até a sua conclusão, evitando o acúmulo de poeiras, restos de argamassa, massa PVA, tinta, gesso ou outros materiais, que rapidamente vão se compactando pela ação de abrir e fechar, sobretudo, entupindo os orifícios das caixas de dreno, exigindo sua substituição precoce. As caixas de dreno devem ser limpas pelos usuários a cada 03 (três) meses, ou menos, em caso de chuvas, e a fim de prevenir entupimentos decorrentes de poeira, pó, fuligem, etc., que impossibilitarão a adequada drenagem da água acumulada nos perfis inferiores das esquadrias.\n\nEm caso de dúvidas, antes de utilizar qualquer produto ou método de limpeza, consultar o fabricante." },
-      { tipo: "clausula", id: "c21", titulo: "LUBRIFICAÇÃO", texto: "Todas as articulações, rodízios e roldanas possuem sistema de auto lubrificação, dispensando o uso de qualquer tipo de graxa ou óleo que podem causar danos aos componentes.\n\nRegulagem dos braços articulados dotados de freio.\n\nAs janelas do tipo maxim-ar são dotadas de braços articulados com freios reguláveis. Por ocasião de revisão final de entrega das esquadrias, o fabricante faz os ajustes adequados a um bom funcionamento.\n\nCaso necessário, uma nova regulagem só deverá ser feita por profissional especializado, para evitar que um ajuste inadequado venha a danificar os perfis de fixação e outras partes dos móveis, pondo em risco a integridade da peça, e a segurança de terceiros.\n\nPrezados Senhores,\n\nA empresa {{contratadaNome}}, no mercado há mais de 30 anos, vem constantemente aprimorando seus processos e modernizando seus equipamentos, sempre em busca de novas soluções para aperfeiçoar os projetos de seus clientes, oferecendo segurança e qualidade nos seus serviços e produtos.\n\nVisite nossas redes sociais (Instagram): @esquadriasmodelo\nTelefone: {{contratadaTelefone}}\nE-mail: {{email}}" }
-    ]
-  },
-  {
-    id: "pormade",
-    nome: "Portas de madeira PORMADE — só mão de obra de instalação",
-    dica: "Quando as portas são compradas direto da PORMADE pelo cliente e a ART só instala. Pede a quantidade de portas e de visores.",
-    titulo: "CONTRATO PARTICULAR DE PRESTAÇÃO DE SERVIÇOS DE INSTALAÇÃO DE PORTAS DE MADEIRA – PORMADE",
-    rotuloNumero: "Nº do Pedido",
-    usaObjeto: false,
-    campos: [{ id: "qtdPortas", rotulo: "Quantas portas", padrao: "15" }, { id: "qtdVisores", rotulo: "Quantas portas com visor", padrao: "6" }],
-    blocos: [
-      { tipo: "dados", id: "c1", titulo: "DADOS DA CONTRATADA", parte: "contratada", campos: ["nome", "cnpj", "endereco", "telefone", "orcamentista", "consultor"] },
-      { tipo: "dados", id: "c2", titulo: "DADOS DO CONTRATANTE", parte: "contratante", campos: ["nome", "doc", "endereco", "cidade", "contato", "email"] },
-      { tipo: "clausula", id: "c3", titulo: "CLÁUSULA PRIMEIRA – DO OBJETO (OBRA)", texto: "O objeto do presente contrato é a prestação de serviços de mão de obra para instalação de {{qtdPortas}} ({{qtdPortasExtenso}}) portas de madeira da marca PORMADE, conforme quantitativos, dimensões e características constantes do orçamento comercial nº {{proposta}}, apresentado ao CONTRATANTE.\n\nIntegra o objeto deste contrato a aplicação/instalação de visores de vidro em {{qtdVisores}} ({{qtdVisoresExtenso}}) portas, conforme previsto no orçamento comercial.\n\nAs portas e respectivos materiais fornecidos pela PORMADE serão adquiridos e faturados diretamente ao CONTRATANTE, não fazendo parte do valor da mão de obra ora contratada, salvo os itens expressamente indicados neste instrumento.\n\nParágrafo Primeiro\nAs portas objeto da instalação deverão estar disponíveis na obra, em condições adequadas para conferência, recebimento, movimentação e instalação pela CONTRATADA.\n\nParágrafo Segundo\nA CONTRATADA executará os serviços de instalação de acordo com as características, dimensões e condições técnicas dos produtos fornecidos pelo fabricante PORMADE e conforme as condições encontradas nos vãos da obra.\n\nParágrafo Terceiro\nEventuais alterações de quantidade, modelo, dimensão, acabamento, localização ou tipologia das portas e/ou visores após a contratação poderão implicar revisão dos valores e dos prazos, mediante aprovação das partes." },
-      { tipo: "clausula", id: "c4", titulo: "CLÁUSULA SEGUNDA – DO VALOR", texto: "O valor total deste contrato é de {{valor}} ({{valorExtenso}}), correspondentes à mão de obra de instalação." },
-      { tipo: "clausula", id: "c5", titulo: "CLÁUSULA TERCEIRA – DA FORMA DE PAGAMENTO", texto: "O valor discriminado na cláusula anterior será pago da seguinte forma: {{pagamento}}" },
-      { tipo: "clausula", id: "c6", titulo: "CLÁUSULA QUARTA – DO PRAZO DE PRODUÇÃO, ENTREGA E INSTALAÇÃO", texto: "O prazo de instalação do objeto deste contrato será exclusivamente a partir da liberação total dos vãos da obra pelo CONTRATANTE e da disponibilidade integral dos materiais necessários.\n\nParágrafo Primeiro\nO prazo poderá ser readequado caso ocorram atrasos na entrega das portas ou materiais, alterações no cronograma da obra, impossibilidade de acesso aos ambientes, serviços de terceiros pendentes ou qualquer outra situação que impeça a continuidade normal da instalação.\n\nParágrafo Segundo\nA instalação poderá ser realizada de forma programada conforme a disponibilidade dos ambientes e o cronograma da obra, desde que previamente ajustado entre as partes." },
-      { tipo: "clausula", id: "c7", titulo: "CLÁUSULA QUINTA – DA RESPONSABILIDADE PELA LIBERAÇÃO DA OBRA", texto: "Compete ao CONTRATANTE assegurar que os locais destinados à instalação estejam em condições adequadas para a execução dos serviços.\n\nConsidera-se ambiente liberado aquele que permita à equipe da CONTRATADA realizar a instalação com segurança e sem interferências de outros serviços.\n\nDeverão estar concluídos ou adequadamente preparados, conforme a necessidade de cada ambiente:\n\na) vãos e paredes em condições compatíveis com a instalação;\nb) pisos e revestimentos que interfiram na instalação devidamente executados ou demarcados;\nc) ausência de materiais ou equipamentos que impeçam o acesso;\nd) ambiente livre para movimentação das portas;\ne) condições adequadas de segurança e acesso à equipe.\n\nParágrafo Primeiro\nCaso a CONTRATADA compareça à obra e não seja possível realizar a instalação em razão de condições inadequadas do local, poderá ser necessária nova programação da equipe, ficando o prazo de execução automaticamente readequado.\n\nParágrafo Segundo\nEventuais custos adicionais decorrentes de deslocamentos improdutivos, remobilização de equipe, armazenamento, movimentação extraordinária ou necessidade de retorno à obra em razão de pendências do CONTRATANTE poderão ser cobrados mediante prévia comunicação." },
-      { tipo: "clausula", id: "c8", titulo: "CLÁUSULA SEXTA – DA RESCISÃO", texto: "Na hipótese de rescisão sem justo motivo, a parte que der causa pagará à outra multa equivalente a 20% (vinte por cento) sobre o valor total do contrato.\n\nParágrafo Primeiro – Caso o pedido de rescisão ocorra em até 07 (sete) dias corridos após a assinatura deste contrato, haverá restituição dos valores pagos, descontando-se os custos já empregados em materiais, projetos e fabricação.\n\nParágrafo Segundo – Após o oitavo dia corrido da assinatura, a parte que solicitar a rescisão pagará multa equivalente a 25% (vinte e cinco por cento) sobre o valor total do contrato." },
-      { tipo: "clausula", id: "c9", titulo: "CLÁUSULA SÉTIMA – GARANTIA DOS SERVIÇOS", texto: "A CONTRATADA garante a qualidade da mão de obra de instalação pelo prazo de 90 (noventa) dias, contado da conclusão dos respectivos serviços, desde que eventual problema decorra comprovadamente de falha na execução da instalação.\n\nA garantia da CONTRATADA não se confunde com a garantia oferecida pelo fabricante PORMADE sobre as portas, componentes, acabamentos ou demais produtos por ela fornecidos.\n\nParágrafo Primeiro\nNão estarão abrangidos pela garantia da mão de obra danos decorrentes de:\n\na) mau uso;\nb) impactos;\nc) alterações realizadas por terceiros;\nd) movimentação ou desmontagem das portas por terceiros;\ne) umidade, infiltração ou problemas estruturais da obra;\nf) defeitos de fabricação dos produtos;\ng) armazenamento ou transporte inadequado;\nh) desgaste natural decorrente do uso." },
-      { tipo: "clausula", id: "c10", titulo: "CLÁUSULA OITAVA – MATERIAIS E SERVIÇOS INCLUSOS", texto: "Estão inclusos no valor contratado:\n\na) mão de obra para instalação das {{qtdPortas}} portas de madeira PORMADE;\nb) mão de obra para aplicação/instalação dos visores de vidro em {{qtdVisores}} portas;\nc) ferramentas e equipamentos usuais necessários à execução da instalação;\nd) ajustes de instalação compatíveis com as condições normais dos produtos e dos vãos;\ne) conferência básica das portas após a instalação." },
-      { tipo: "clausula", id: "c11", titulo: "CLÁUSULA NONA – DOS IMPREVISTOS", texto: "Na ocorrência de situações que impeçam ou dificultem a execução dos serviços, tais como indisponibilidade dos ambientes, atraso na entrega das portas, obras civis incompletas, interferência de terceiros, falta de acesso ou condições inseguras de trabalho, os serviços poderão ser suspensos até que as condições adequadas sejam restabelecidas.\n\nOs dias de paralisação decorrentes dessas situações não serão considerados como atraso da CONTRATADA." },
-      { tipo: "clausula", id: "c12", titulo: "CLÁUSULA DÉCIMA – CONTATO", texto: "E-mail: {{email}}\nTelefone: {{contratadaTelefone}}" },
-      { tipo: "clausula", id: "c13", titulo: "CLÁUSULA DÉCIMA PRIMEIRA – FORO", texto: "Fica eleito o foro da Comarca de Porto Velho/RO para dirimir quaisquer controvérsias oriundas deste contrato." },
-      { tipo: "assinaturas" }
+      { tipo: "clausula", id: "c10", titulo: "CUIDADOS COM AS SUAS ESQUADRIAS", texto: "Limpe com água, detergente neutro e pano macio. Não use palha de aço, produtos abrasivos, solventes nem querosene.\n\nMantenha os trilhos e os furos de escoamento da água livres de poeira e restos de obra.\n\nNão coloque graxa nem óleo nas roldanas. Se algo precisar de ajuste, fale com a {{contratadaNome}}: {{contratadaTelefone}}." }
     ]
   },
   {
     id: "servico",
-    nome: "Serviço com material — instalação sob encomenda (inox, corrimão)",
-    dica: "O do corrimão em inox: prestação de serviço com fornecimento do material. Multa de rescisão de 10% e prazo em dias corridos. Pede o que está sendo instalado.",
-    titulo: "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE INSTALAÇÃO DE MATERIAIS SOB ENCOMENDA DO CONSUMIDOR",
+    nome: "Só instalação ou serviço (modelo de exemplo)",
+    dica: "Texto de exemplo da demonstração, para quando a empresa só presta o serviço. Escreva o que será instalado.",
+    titulo: "CONTRATO DE PRESTAÇÃO DE SERVIÇO DE INSTALAÇÃO",
     rotuloNumero: "Nº do Pedido",
     usaObjeto: true,
-    objetoPadrao: "corrimão em inox",
+    objetoPadrao: "",
     blocos: [
       { tipo: "dados", id: "c1", titulo: "DADOS DA CONTRATADA", parte: "contratada", campos: ["nome", "cnpj", "endereco", "telefone", "orcamentista", "consultor"] },
       { tipo: "dados", id: "c2", titulo: "DADOS DO CONTRATANTE", parte: "contratante", campos: ["nome", "doc", "endereco", "cidade", "contato", "email"] },
-      { tipo: "clausula", id: "c3", titulo: "Cláusula Primeira – Do Objeto (Obra):", texto: "O objeto da presente contratação é a prestação de serviço de mão de obra especializada, bem como o fornecimento dos materiais necessários para a instalação de {{objeto}}, conforme as especificações previamente acordadas com o consumidor contratante, e descritas no escopo da proposta comercial nº {{proposta}}, anexa.\n\nParágrafo Primeiro – A instalação do objeto do presente contrato será realizada de forma personalizada, obedecendo rigorosamente às medidas, formatos e demais exigências específicas da obra indicada pelo consumidor contratante, tratando-se, portanto, de um serviço personalíssimo.\n\nParágrafo Segundo – Após a instalação do {{objeto}} nos termos do parágrafo anterior, não será admitida a devolução do material nem a restituição dos valores pagos, salvo em caso de vício comprovado por laudo técnico do fabricante. Ressalva-se, no entanto, o direito do consumidor à produção de contraprova, nos termos da legislação vigente." },
-      { tipo: "clausula", id: "c4", titulo: "Cláusula Segunda – Do Valor:", texto: "O valor total deste Contrato é de {{valor}} ({{valorExtenso}}), correspondendo ao fornecimento do produto e mão de obra." },
-      { tipo: "clausula", id: "c5", titulo: "Cláusula Terceira – Da Forma de Pagamento:", texto: "O valor discriminado na cláusula anterior será pago da seguinte forma: {{pagamento}}\n\nParágrafo Único – Finalizada a instalação e materiais objeto deste contrato o Consumidor Contratante deverá honrar com todos os pagamentos na forma e prazos estipulados no caput desta cláusula sob pena de execução judicial do presente contrato." },
-      { tipo: "clausula", id: "c6", titulo: "Cláusula Quarta – Do prazo de entrega:", texto: "O prazo da presente instalação sob encomenda do Consumidor Contratante é de {{prazoDias}} ({{prazoExtenso}}) dias {{prazoTipo}}, contados da assinatura deste contrato e a confirmação de pagamento, sendo este confirmado pelo banco, e sob a apresentação de comprovante pelo CONTRATANTE.\n\nParágrafo Primeiro – Ocorrendo qualquer evento caracterizado como “caso fortuito” ou “força maior”, dentre eles qualquer evento decorrente de pandemia, lockdown ou qualquer outro imprevisto que implique suspensão ou redução de atividades da Contratada, os prazos estipulados no caput serão também suspensos, sendo devolvidos à Contratada, em dias úteis integrais qualquer redução ou interrupção de atividades determinados pelas autoridades públicas federais, estaduais ou municipais;\n\nParágrafo Segundo – A hipótese do parágrafo anterior exclui qualquer responsabilidade pelo atraso decorrente dos eventos ali descritos.\n\nParágrafo Terceiro – Qualquer atraso decorrente de defeitos ou inexatidões de medidas constatados nas instalações do Consumidor Contratante isentam a Contratada de qualquer responsabilidade pelo atraso decorrente dos ajustes necessários à adequação do local de instalação;\n\nParágrafo Quarto – Os atrasos especificados na presente cláusula deverão ser comunicados por escrito ao Consumidor Contratante por qualquer meio, sendo admitidos e-mail, mensagem de texto por qualquer aplicativo eletrônico ou sms para o celular indicado pelo consumidor no preâmbulo deste contrato.\n\nParágrafo Quinto – Os custos adicionais para adequar as instalações e ou materiais objeto deste contrato devido a defeito da obra do Consumidor Contratante deverá ser por ele suportado mediante acréscimo no valor deste contrato.\n\nParágrafo Sexto – Ocorrendo qualquer alteração no cronograma da obra do Contratante Consumidor, todos os prazos aqui contratados deverão ser readequados em comum acordo entre as partes e mediante termo aditivo contratual.\n\nParágrafo Sétimo – O prazo de entrega será interrompido e paralisado sempre que a contratada não conseguir retirar/confirmar as medidas em obra, por decorrência de atraso ou qualquer outro impedimento. Neste caso, a contratada notificará a contratante acerca do ocorrido, assim reajustando uma nova data para a verificação de medidas in loco, devolvendo os dias de interrupção ou paralisação nos termos do parágrafo primeiro desta cláusula.\n\nFica estabelecido que, uma vez o local que serão feitas as instalações estejam devidamente prontos, com todas as alvenarias e acabamentos necessários finalizados, a contratada terá o prazo fixo de até {{prazoDias}} ({{prazoExtenso}}) dias úteis para realizar a entrega das instalações contratadas, salvo impedimentos devidamente justificados nos termos desta cláusula." },
-      { tipo: "clausula", id: "c7", titulo: "Cláusula Quinta – Autorização para Vistoria no Local:", texto: "A contratada fica autorizada pela contratante, sempre que se fizer necessário, visitar o local para confirmação de medidas das instalações contratadas. Neste caso, a contratada comunicará a visita com um dia de antecedência para a contratante por qualquer meio de comunicação." },
-      { tipo: "clausula", id: "c8", titulo: "Cláusula Sexta – Da Rescisão:", texto: "Na hipótese de pedido de rescisão sem justo motivo, a parte que solicitar deverá pagar à outra 10% (dez por cento) sobre o valor total do contrato a título de multa contratual, devendo comunicar por escrito por qualquer meio.\n\nParágrafo Primeiro – Caso o pedido de rescisão for feito até o sétimo dia corrido, após a assinatura deste contrato, haverá ressarcimento do valor pago, deduzidos os valores relativos às instalações já confeccionadas e os materiais adquiridos para atender às especificações do pedido objeto deste contrato.\n\nParágrafo Segundo – Caso o pedido de rescisão for feito a partir do oitavo dia corrido a parte que solicitar pagará à parte contrária, 25% (vinte e cinco por cento) sobre o valor total do presente contrato." },
-      { tipo: "clausula", id: "c9", titulo: "Cláusula Sétima – Disposições Gerais:", texto: "Fica eleito o foro da comarca de Porto Velho – RO para discussão acerca do presente contrato." },
-      { tipo: "clausula", id: "c10", titulo: "Cláusula Oitava – Garantia:", texto: "Oferecemos manutenção gratuita de 12 meses." },
-      { tipo: "clausula", id: "c11", titulo: "Cláusula Nona – Controle de Qualidade:", texto: "Todos os envolvidos no projeto (proprietário, incorporador, construtor, etc.) poderão, a qualquer momento, realizar inspeções nas nossas unidades durante o processo de instalação e embarque.\n\nAs inspeções na obra devem ser autorizadas pelos responsáveis pela mesma." },
-      { tipo: "clausula", id: "c12", titulo: "Cláusula Décima – Considerações Gerais Sobre a Proposta:", texto: "Acessórios nacionais das marcas Udinese, FERMAX ou FISE.\nVedações e guarnições de EPDM, parafusos de aço inox, chumbadores de aço galvanizado, etc.\nConsideramos a execução dos trabalhos em horário comercial;\nArmazenamento e canteiro por conta da obra; de preferência coberto e fechado." },
-      { tipo: "clausula", id: "c13", titulo: "Cláusula Décima Primeira – Imprevistos:", texto: "Caso ocorra chuva no período de instalação, os serviços serão paralisados e retomados com tempo seco, os dias não trabalhados em virtude do tempo, serão acrescentados no tempo estimado para a entrega.\n\nCaso haja alteração na quantidade e/ou tipologias das instalações, o orçamento deverá ser recalculado." },
-      { tipo: "clausula", id: "c14", titulo: "Cláusula Décima Segunda – Contato:", texto: "Email: {{email}}" },
-      { tipo: "assinaturas" }
-    ]
-  },
-  {
-    id: "enxuto",
-    nome: "Esquadrias — versão enxuta, numerada (1, 2, 3...)",
-    dica: "O modelo mais novo e mais curto, com as partes em um parágrafo só e itens numerados.",
-    titulo: "CONTRATO PARTICULAR DE INDUSTRIALIZAÇÃO E FORNECIMENTO DE MATERIAIS SOB ENCOMENDA",
-    rotuloNumero: "Pedido Nº",
-    usaObjeto: false,
-    assinaturaEstilo: "rotulo",
-    blocos: [
-      { tipo: "clausula", id: "c1", titulo: "1. AS PARTES", texto: "CONTRATADA: {{contratadaNome}}, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº {{contratadaCnpj}}, sediada na {{contratadaEndereco}}.\n\nCONTRATANTE: {{clienteNome}}, inscrito(a) no CPF/CNPJ sob o nº {{clienteDoc}}, com endereço em {{clienteEndereco}}." },
-      { tipo: "clausula", id: "c2", titulo: "2. OBJETO", texto: "O objeto deste contrato é a fabricação e instalação, sob encomenda, das esquadrias personalizadas detalhadas na proposta comercial nº {{proposta}}, anexa a este instrumento.\n\nParágrafo Primeiro – Por se tratar de produtos sob medida desenvolvidos exclusivamente para a obra do CONTRATANTE, não será admitida a devolução de materiais ou restituição de valores após o início da fabricação, salvo em caso de defeito de fabricação devidamente comprovado." },
-      { tipo: "clausula", id: "c3", titulo: "3. VALOR E FORMA DE PAGAMENTO", texto: "O valor total deste contrato é de {{valor}} ({{valorExtenso}}), correspondente à totalidade dos materiais empregados, mão de obra de fabricação e instalação técnica.\n\nParágrafo Primeiro – {{pagamento}}\n\nParágrafo Segundo – Finalizada a produção das esquadrias e materiais, o CONTRATANTE obriga-se a honrar o pagamento integral ajustado, independentemente de a instalação já ter ocorrido ou de a obra civil estar atrasada." },
-      { tipo: "clausula", id: "c4", titulo: "4. PRAZO DE EXECUÇÃO E ENTREGA", texto: "4.1. O prazo global para a execução do objeto deste instrumento varia de acordo com a tipologia e o acabamento das esquadrias contratadas, dividindo-se em duas etapas consecutivas (aquisição de insumos e posterior produção/instalação), conforme os critérios abaixo:\n\nI. Esquadrias na cor branca:\n\na) Até 30 (trinta) dias corridos para a aquisição e recebimento dos insumos, contados a partir da confirmação do pagamento inicial e da assinatura deste contrato;\n\nb) Até 40 (quarenta) dias úteis, contados a partir da realização da medição técnica definitiva dos vãos in loco, para a programação e fabricação das esquadrias, bem como para o envio e disponibilização dos produtos na obra, com o início dos serviços de instalação previsto dentro deste mesmo prazo.\n\nII. Esquadrias com acabamento amadeirado:\n\na) Até 70 (setenta) dias corridos para a aquisição e recebimento dos insumos, contados a partir da confirmação do pagamento inicial e da assinatura deste contrato;\n\nb) Até 25 (vinte e cinco) dias úteis, contados a partir da realização da medição técnica definitiva dos vãos in loco, para a programação e fabricação das esquadrias, bem como para o envio e disponibilização dos produtos na obra, com o início dos serviços de instalação previsto dentro deste mesmo prazo.\n\nParágrafo Único – O prazo de produção e instalação estabelecido na alínea “b” de cada inciso começará a fluir exclusivamente após o término do respectivo prazo de recebimento dos materiais (alínea “a”), mesmo que a medição técnica definitiva ocorra antecipadamente, respeitando-se a sequência operacional deste instrumento.\n\n4.2. O prazo global de execução será automaticamente suspenso ou readequado nas seguintes hipóteses:\n\nOcorrência de caso fortuito ou força maior;\nAtraso no pagamento ou inadimplemento pelo CONTRATANTE;\nFalta de acesso à obra para medição ou instalação;\nSolicitação de alterações no projeto sem prévia comunicação formal." },
-      { tipo: "clausula", id: "c5", titulo: "5. VISTORIA, PROJETO E CONTROLE DE QUALIDADE", texto: "A CONTRATADA fica autorizada a realizar vistorias e conferência de medidas na obra mediante aviso prévio mínimo de 1 (um) dia útil.\n\nA fabricação seguirá rigorosamente o projeto executivo e o quadro de esquadrias acordado, sendo permitido ao CONTRATANTE inspecionar o processo de fabricação na indústria mediante agendamento prévio." },
-      { tipo: "clausula", id: "c6", titulo: "6. MATERIAIS, INFRAESTRUTURA E NORMAS TÉCNICAS", texto: "Estão inclusos neste contrato: perfis de alumínio (liga 6060-T5), pintura eletrostática ou anodização, vidros conforme escopo, acessórios nacionais renomados (marcas Udinese, Fermax ou Fise), vedações em EPDM, fixadores adequados, frete e impostos para o estado de Rondônia.\n\nParágrafo Primeiro – Toda a infraestrutura e equipamentos necessários para a instalação (como escadas, andaimes, plataformas e ferramentas) serão fornecidos exclusivamente pela CONTRATADA.\n\nParágrafo Segundo – Os produtos atendem rigorosamente às normas técnicas brasileiras aplicáveis (NBR 10821, NBR 6123, NBR 7199, NBR 14697 e NBR 14718). Eventos climáticos como chuvas fortes suspenderão temporariamente os serviços de instalação, somando-se os dias paralisados ao prazo final." },
-      { tipo: "clausula", id: "c7", titulo: "7. RESCISÃO E MULTAS", texto: "A rescisão imotivada ou o descumprimento das obrigações contratuais ensejará aplicação de penalidades calculadas sobre o valor total do contrato:\n\nRescisão até o 7º dia corrido da assinatura: Haverá a restituição dos valores pagos, deduzindo-se integralmente os custos já despendidos com projetos, materiais e início de fabricação.\n\nRescisão após o 8º dia corrido da assinatura: Aplicação de multa rescisória compensatória equivalente a 25% (vinte e cinco por cento).\n\nRescisão por infração contratual geral: Multa penal de 20% (vinte por cento) devida pela parte infratora à parte inocente." },
-      { tipo: "clausula", id: "c8", titulo: "8. SISTEMA DE GARANTIA", texto: "A CONTRATADA oferece assistência e manutenção gratuita pelo prazo de 12 (doze) meses a contar da entrega, condicionado ao cumprimento das regras do Manual de Uso e Conservação, observando-se os seguintes prazos específicos:\n\n90 (noventa) dias: Para vícios aparentes ou de fácil constatação.\n01 (um) ano: Para motores, componentes elétricos, borrachas de vedação, escovas, fechos, articulações e roldanas.\n05 (cinco) anos: Para a integridade estrutural dos perfis de alumínio, qualidade da pintura, anodização, painéis ACM e fixadores.\n\nParágrafo Único – A garantia exclui expressamente componentes ou serviços de automações externas, fechaduras eletrônicas ou quaisquer itens agregados por terceiros." },
-      { tipo: "clausula", id: "c9", titulo: "9. FORO ELEITO", texto: "As partes elegem o foro da Comarca de Porto Velho/RO para dirimir quaisquer dúvidas ou controvérsias decorrentes da aplicação deste instrumento jurídico, renunciando a qualquer outro por mais privilegiado que seja." },
+      { tipo: "clausula", id: "c3", titulo: "1. O QUE ESTÁ SENDO CONTRATADO", texto: "A CONTRATADA vai instalar {{objeto}}, conforme a proposta nº {{proposta}}." },
+      { tipo: "clausula", id: "c4", titulo: "2. VALOR E PAGAMENTO", texto: "O valor total é de {{valor}} ({{valorExtenso}}).\n\nForma de pagamento: {{pagamento}}" },
+      { tipo: "clausula", id: "c5", titulo: "3. PRAZO", texto: "O prazo é de {{prazoDias}} ({{prazoExtenso}}) dias {{prazoTipo}}, contados a partir da liberação do local e da chegada do material na obra." },
+      { tipo: "clausula", id: "c6", titulo: "4. GARANTIA", texto: "A CONTRATADA garante a instalação por 90 (noventa) dias. A garantia do produto é a do fabricante." },
+      { tipo: "clausula", id: "c7", titulo: "5. CONTATO E FORO", texto: "Contato da CONTRATADA: {{contratadaTelefone}} · {{email}}\n\nFica eleito o foro de {{cidadeForo}} para resolver qualquer questão deste contrato." },
       { tipo: "assinaturas" }
     ]
   }
-];
-const EMPRESAS_PADRAO = [
+];const EMPRESAS_PADRAO = [
   {
     id: "empresa1",
     nome: "MODELO SOLUÇÕES EM ESQUADRIAS LTDA",
@@ -3278,7 +3206,7 @@ const CAMPOS_DO_CONTRATO = [
   { chave: "prazoDias", o: "o prazo em número (30)" },
   { chave: "prazoExtenso", o: "o prazo por extenso (trinta)" },
   { chave: "prazoTipo", o: "úteis ou corridos" },
-  { chave: "objeto", o: "o que está sendo contratado (corrimão em inox)" },
+  { chave: "objeto", o: "o que está sendo contratado (ex.: portas de vidro)" },
   { chave: "orcamentista", o: "orçamentista responsável" },
   { chave: "consultor", o: "consultor(a) de vendas" },
   { chave: "dataTexto", o: "a data escrita (17 de Setembro de 2026)" },
@@ -3452,11 +3380,7 @@ function dadosDoContrato(c, modelo) {
   const dias = parseInt(ctr.prazoDias, 10);
   const d = {
     numero: (ctr.numero || "").trim() || ctFormatado(c.ct),
-    // A proposta tem revisoes (RV8 = 8a). Sem o numero no contrato, nao fica
-    // escrito qual delas o cliente aprovou.
     proposta: (ctr.proposta || "").trim(),
-    // Quem assina nem sempre e o nome da obra: no contrato do Exemplo o
-    // contratante foi a EMPRESA EXEMPLO, e a obra "Condominio Exemplo".
     clienteNome: (ctr.nome || "").trim() || c.cliente || "",
     clienteDoc: ctr.doc || "",
     clienteEndereco: ctr.endereco || "",
@@ -3464,8 +3388,6 @@ function dadosDoContrato(c, modelo) {
     clienteContato: ctr.contato || "",
     clienteEmail: ctr.email || "",
     valor: valorNum ? emReais(valorNum) : "",
-    // Nos contratos dele o extenso comeca com maiuscula: "(Cinquenta e nove
-    // mil reais)". So a primeira letra — o resto continua como esta.
     valorExtenso: valorNum ? primeiraMaiuscula(valorPorExtenso(valorNum)) : "",
     pagamento: ctr.pagamento || "",
     prazoDias: isFinite(dias) && dias > 0 ? String(dias) : "",
@@ -3973,8 +3895,6 @@ async function salvarClausulaDoContrato() {
   }, {
     acao: "mudou uma cláusula só deste contrato",
     alvo: titulo,
-    // Sem o CT, a linha do historico nao dizia de QUAL contrato era e a
-    // busca pelo numero nao a achava.
     detalhe: (function() {
       const c = (dados.contratos || []).find(function(x) {
         return x.id === _contratoId;
@@ -4538,8 +4458,6 @@ const CAMPOS_FICHA_TABELA = [
       return contasDe(c).limiteMaterial;
     }
   },
-  // UMA coluna no lugar de "Medição prevista", "Medida" e "Obra medida"
-  // (17/11/2026). As três diziam a mesma coisa de três jeitos.
   {
     campo: "medicaoUnica",
     rotulo: "Medição",
@@ -4556,9 +4474,6 @@ const CAMPOS_FICHA_TABELA = [
   { campo: "diasInst", rotulo: "Dias de instalação", tipo: "numero" },
   { campo: "cores", rotulo: "Cores", tipo: "texto" },
   { campo: "vidros", rotulo: "Vidros", tipo: "texto" },
-  // Este mora na parte CONTRATO da ficha (c.contrato.valor), e nao solto no
-  // contrato como os de cima — por isso precisa do acessor. E o mesmo campo
-  // "Valor total (R$)" que sai escrito no contrato do cliente.
   {
     campo: "contratoValor",
     rotulo: "Valor do contrato",
@@ -7075,9 +6990,6 @@ function criarLancamentoNoCompras(comp, c, chave, listas) {
     obra: c.cliente,
     contrato: c.ct,
     entrega: c.entrega,
-    // Tira o "Lista " da frente para o pedido no Compras dizer so o material.
-    // O "de material" continua previsto para o caso de um anexo antigo chegar
-    // aqui antes de ter passado pela conversao da leitura.
     material: chave === "juntas" ? "" : String((listas[0] || {}).tipo || "").replace(/^Lista\s+(de\s+material\s+)?/i, ""),
     nrOrc: "",
     fornecedor: "",
@@ -7394,7 +7306,6 @@ async function abrirAcessos() {
       method: "POST",
       cache: "no-store",
       headers: cabecalhos({ "Content-Type": "application/json", "X-Action": "ler-acessos" }),
-      // grupo 'acessos': so as aberturas. Entradas e senhas erradas ficam na Auditoria.
       body: JSON.stringify({
         quantos: 500,
         grupo: "acessos",

@@ -3065,7 +3065,6 @@ function lerFicha() {
     autorizaContato: document.getElementById("o-autoriza").checked,
     parceira: document.getElementById("o-parceira").checked,
     temperatura: v("o-temperatura"),
-    // Sem ninguem indicando, grava vazio (e nao um objeto em branco).
     indicacao: v("o-ind-nome") || v("o-ind-contato") ? { nome: v("o-ind-nome"), contato: v("o-ind-contato"), comissao: Number(lerValor(v("o-ind-comissao"))) || 0 } : ""
   };
 }
@@ -3531,8 +3530,6 @@ async function importarSistemaAntigo() {
           return o.id === n.id;
         })) return false;
         base.oportunidades.push({
-          // O nome vem do cadastro de usuarios (o nome completo de hoje); o do
-          // arquivo e so o que estava no SistemaAntigo.
           id: n.id,
           sistemaAntigoId: n.sistemaAntigoId,
           cliente: n.cliente,
